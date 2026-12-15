@@ -1,0 +1,84 @@
+{
+  "notice": "Seed questions built from your ESB 2026 slideshow (Medical Lane). Confirm against the official task list.",
+  "questions": [
+    {
+      "domain": "MARCH",
+      "q": "What does the first letter of MARCH stand for?",
+      "opts": ["Massive hemorrhage", "Maintain airway", "Monitor vitals", "Medical evacuation"],
+      "ans": 0,
+      "exp": "MARCH starts with controlling massive (life-threatening) bleeding.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "MARCH",
+      "q": "Which is the correct order of the MARCH priorities?",
+      "opts": [
+        "Airway, Massive hemorrhage, Respiration, Circulation, Hypothermia",
+        "Massive hemorrhage, Airway, Respiration, Circulation, Hypothermia/Head injury",
+        "Massive hemorrhage, Respiration, Airway, Circulation, Hypothermia",
+        "Massive hemorrhage, Airway, Circulation, Respiration, Hypothermia"
+      ],
+      "ans": 1,
+      "exp": "M — Massive hemorrhage, A — Airway, R — Respiration, C — Circulation, H — Hypothermia / Head injury.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Airway",
+      "q": "How do you measure a nasopharyngeal airway (NPA) before insertion?",
+      "opts": ["Tip of the nose to the earlobe", "Corner of the mouth to the jaw angle", "Nostril to the sternal notch", "Chin to the collarbone"],
+      "ans": 0,
+      "exp": "Measure from the tip of the nose to the earlobe, lubricate, and insert with the bevel toward the septum.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Respiration",
+      "q": "Where is a 14G 3.25\" needle decompression performed, per the slideshow?",
+      "opts": [
+        "2nd intercostal space, mid-clavicular line",
+        "5th intercostal space, mid-axillary line",
+        "Below the xiphoid process",
+        "3rd intercostal space, anterior axillary line"
+      ],
+      "ans": 0,
+      "exp": "2nd intercostal space at the mid-clavicular line, at a 90° angle to the chest wall.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Respiration",
+      "q": "Which treatment is used on an open wound of the torso?",
+      "opts": ["Chest seal", "Nasopharyngeal airway", "Pressure dressing only", "Hypothermia blanket"],
+      "ans": 0,
+      "exp": "A chest seal (e.g. Bolin/Hyfin) covers open torso wounds under the Respiration step.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Massive hemorrhage",
+      "q": "For how long is direct pressure held with hemostatic gauze?",
+      "opts": ["1 minute", "3 minutes", "10 minutes", "Until the casualty is evacuated"],
+      "ans": 1,
+      "exp": "Hemostatic gauze (e.g. Celox/QuikClot) with direct pressure for 3 minutes.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Circulation",
+      "q": "A present radial pulse suggests a systolic blood pressure of at least…",
+      "opts": ["60 mmHg", "80 mmHg", "100 mmHg", "120 mmHg"],
+      "ans": 1,
+      "exp": "Radial pulse present = SBP ≥ 80 mmHg, per the slideshow.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    },
+    {
+      "domain": "Phases of care",
+      "q": "Which two phases of care are listed alongside MARCH?",
+      "opts": [
+        "Care Under Fire and Tactical Field Care",
+        "Casualty Assessment and Treatment Facility",
+        "Combat Under Fire and Triage Field Care",
+        "Care Under Fire and Tactical Evacuation Care only"
+      ],
+      "ans": 0,
+      "exp": "CUF = Care Under Fire; TFC = Tactical Field Care.",
+      "source": "ESB 2026 slideshow, Medical Lane"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "modules": [
+    {
+      "id": "m240b-fieldstrip",
+      "category": "weapons",
+      "title": "M240B — Field Strip (3D)",
+      "summary": "Inspect, disassemble and reassemble by tapping the right group. Stand-in model.",
+      "type": "viewer3d",
+      "dataFile": "data/modules/m240b-fieldstrip.json",
+      "asset": "procedural:m240b",
+      "source": "Generic stand-in geometry (no third-party asset). Sequence pending TM verification.",
+      "references": ["Operator's manual for the M240B (confirm the exact TM number and its distribution statement)"]
+    },
+    {
+      "id": "m17-fieldstrip-order",
+      "category": "weapons",
+      "title": "M17 — Field Strip Order",
+      "summary": "Tap the disassembly steps in order (2D, no 3D).",
+      "type": "sequence",
+      "dataFile": "data/modules/m17-fieldstrip-order.json"
+    },
+    {
+      "id": "march-order",
+      "category": "medical",
+      "title": "MARCH — Order",
+      "summary": "Put the TCCC MARCH priorities in the right order.",
+      "type": "sequence",
+      "dataFile": "data/modules/march-order.json"
+    },
+    {
+      "id": "march-quiz",
+      "category": "medical",
+      "title": "MARCH — Quiz",
+      "summary": "8 questions on the TCCC MARCH protocol.",
+      "type": "quiz",
+      "dataFile": "data/modules/march-quiz.json"
+    },
+    {
+      "id": "esb-slideshow",
+      "category": "other",
+      "title": "ESB 2026 — Slideshow",
+      "summary": "The original 16-slide overview of every ESB phase.",
+      "type": "reference",
+      "links": [
+        { "label": "Open the slideshow", "href": "../index.html", "note": "AFT, Land Nav, Weapons, Medical, Patrol, Comms, CBRN, Ruck March." }
+      ]
+    }
+  ]
+}

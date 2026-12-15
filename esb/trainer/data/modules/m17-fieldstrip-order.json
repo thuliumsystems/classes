@@ -1,0 +1,10 @@
+{
+  "notice": "Steps copied from your ESB 2026 slideshow (slide 5). Verify them against the operator's manual before relying on them.",
+  "steps": [
+    { "id": "s1", "text": "Clear the weapon", "detail": "Magazine out, slide to the rear, inspect the chamber (visual + tactile)." },
+    { "id": "s2", "text": "Rotate the takedown lever", "detail": "Left side, 90° downward." },
+    { "id": "s3", "text": "Slide forward and remove it from the frame" },
+    { "id": "s4", "text": "Remove the recoil spring assembly" },
+    { "id": "s5", "text": "Remove the barrel from the slide" }
+  ]
+}

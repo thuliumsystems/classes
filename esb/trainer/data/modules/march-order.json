@@ -1,0 +1,10 @@
+{
+  "notice": "Seed content taken from your ESB 2026 slideshow (Medical Lane). Confirm against the official task list.",
+  "steps": [
+    { "id": "m", "text": "M — Massive hemorrhage", "detail": "Tourniquet high and tight; hemostatic gauze with direct pressure." },
+    { "id": "a", "text": "A — Airway", "detail": "NPA, recovery position; surgical airway if needed." },
+    { "id": "r", "text": "R — Respiration", "detail": "Chest seal on open torso wounds; needle decompression." },
+    { "id": "c", "text": "C — Circulation", "detail": "Radial pulse, IV/IO access, fluid resuscitation." },
+    { "id": "h", "text": "H — Hypothermia / Head injury", "detail": "Prevent heat loss; assess pupils and consciousness." }
+  ]
+}
