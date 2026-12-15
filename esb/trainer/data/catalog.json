@@ -52,6 +52,15 @@
       "source": "TM 3-22.31 (Nov 2010, Change 1), Appendix C"
     },
     {
+      "id": "m4-order",
+      "category": "weapons",
+      "title": "M4 / M16A4 — Field Strip Order",
+      "summary": "Tap the field-strip steps in order (2D). No 3D yet.",
+      "type": "sequence",
+      "dataFile": "data/modules/m4-order.json",
+      "source": "TM 9-1005-319-23&P, paras 2-12 and 2-13; receiver steps flagged for verification"
+    },
+    {
       "id": "m17-fieldstrip-order",
       "category": "weapons",
       "title": "M17 — Field Strip Order",

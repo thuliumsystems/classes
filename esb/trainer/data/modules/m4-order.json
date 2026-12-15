@@ -1,0 +1,52 @@
+{
+  "notice": "Based on TM 9-1005-319-23&P (public release), paras 2-12 and 2-13. The receiver-separation steps come from the operator's pocket guide and should be checked against TM 9-1005-319-10. Optional deeper steps (extractor, buffer and action spring) are not included.",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Clear the rifle",
+      "detail": "Magazine out, bolt locked open, check receiver and chamber, selector on SAFE, then release the bolt."
+    },
+    {
+      "id": "s2",
+      "text": "Remove the magazine"
+    },
+    {
+      "id": "s3",
+      "text": "Remove the sling"
+    },
+    {
+      "id": "s4",
+      "text": "Release the takedown pin and push out the receiver pivot pin, then separate the upper and lower receivers"
+    },
+    {
+      "id": "s5",
+      "text": "Pull the charging handle and the bolt carrier rearward"
+    },
+    {
+      "id": "s6",
+      "text": "Remove the bolt carrier assembly and bolt"
+    },
+    {
+      "id": "s7",
+      "text": "Remove the charging handle"
+    },
+    {
+      "id": "s8",
+      "text": "Remove the firing pin retaining pin",
+      "detail": "Do not spread or close its legs."
+    },
+    {
+      "id": "s9",
+      "text": "Tilt the carrier and catch the firing pin as it drops out"
+    },
+    {
+      "id": "s10",
+      "text": "Rotate the bolt cam pin a quarter turn and lift it straight up",
+      "detail": "The cam pin must be reinstalled before firing."
+    },
+    {
+      "id": "s11",
+      "text": "Remove the bolt assembly from the bolt carrier"
+    }
+  ]
+}
