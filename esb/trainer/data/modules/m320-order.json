@@ -1,0 +1,55 @@
+{
+  "notice": "Follows the M320 'Maintain' task in TM 3-22.31 (Appendix C), paraphrased. Public sources describe only DNS removal for the M320, not a full field strip, so there is no 3D module.",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Point the weapon in a safe direction"
+    },
+    {
+      "id": "s2",
+      "text": "Move the selector lever to SAFE",
+      "detail": "The \"S\" position."
+    },
+    {
+      "id": "s3",
+      "text": "Press the barrel release so the barrel swings out from the left side of the receiver"
+    },
+    {
+      "id": "s4",
+      "text": "Inspect the barrel for ammunition"
+    },
+    {
+      "id": "s5",
+      "text": "Swivel the barrel back into the receiver until the locking lever engages"
+    },
+    {
+      "id": "s6",
+      "text": "Remove the DNS by loosening the knurled screw on top"
+    },
+    {
+      "id": "s7",
+      "text": "Unscrew the rail grabber lug counterclockwise"
+    },
+    {
+      "id": "s8",
+      "text": "Take the DNS off the rail and disconnect its remote cable"
+    },
+    {
+      "id": "s9",
+      "text": "Inspect the launcher, DNS, leaf sight markings and barrel",
+      "detail": "Cracks, dents, distortion, rust or corrosion, burrs and excessive wear."
+    },
+    {
+      "id": "s10",
+      "text": "Reinstall the DNS"
+    },
+    {
+      "id": "s11",
+      "text": "Function check: selector SAFE to FIRE and back with an audible click"
+    },
+    {
+      "id": "s12",
+      "text": "Function check: with the selector on SAFE, the trigger must not move rearward"
+    }
+  ]
+}

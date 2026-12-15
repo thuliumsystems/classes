@@ -14,9 +14,9 @@ Objetivo: para cada arma desmontável do Weapons Lane, um módulo no ESB Trainer
 |---|---|---|---|
 | M240B | sim | FM 3-22.68 par. 3-7 | FEITO (3D + 2D) |
 | M249 | sim | FM 3-22.68 cap. 2, par. 2-6 | FEITO (3D + 2D) |
-| M17/M18 | sim | TC 3-23.35 (irp.fas.org) | BLOQUEADO: PDF retorna vazio (HTTP 202); precisa do PDF local |
-| M320 | sim | TM 3-22.31 (2010) | BLOQUEADO: não baixou; o FM 3-22.31 público só cobre o M203 |
-| M4/M16A4 | sim | TM 9-1005-319-10 ou TC 3-22.9 | BLOQUEADO: o FM 3-22.9 remete ao TM; nenhum baixou |
+| M17/M18 | sim | Nenhuma pública achada: o TC 3-23.35 (2017, público) cobre só a M9 | BLOQUEADO: precisa de TM 9-1005-470-10 ou -23&P (checar distribuição) |
+| M320 | só DNS | TM 3-22.31 (2010, público), Apêndice C | FEITO só 2D: a fonte pública descreve apenas limpar + retirar o DNS, sem field strip |
+| M4/M16A4 | sim | TC 3-22.9 não traz desmontagem; TM 9-1005-319-10 (M16A2, cópia no archive.org) tem o passo 6 ilegível | BLOQUEADO: precisa do TM oficial legível |
 | M2 .50 | headspace/timing | FM 3-22.65 — fonte ainda não localizada | a pesquisar |
 | AT4, M67, Claymore | não (sem field strip) | só quiz/2D de emprego | fora do 3D |
 

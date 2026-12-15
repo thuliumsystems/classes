@@ -43,6 +43,15 @@
       "dataFile": "data/modules/m249-order.json"
     },
     {
+      "id": "m320-order",
+      "category": "weapons",
+      "title": "M320 — Maintain and DNS Removal",
+      "summary": "Clear, remove the DNS, inspect, reinstall and function-check, in the TM 3-22.31 order (2D).",
+      "type": "sequence",
+      "dataFile": "data/modules/m320-order.json",
+      "source": "TM 3-22.31 (Nov 2010, Change 1), Appendix C"
+    },
+    {
       "id": "m17-fieldstrip-order",
       "category": "weapons",
       "title": "M17 — Field Strip Order",
