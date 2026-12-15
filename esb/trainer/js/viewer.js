@@ -112,11 +112,11 @@ export async function mount(root, { module, data, progress, esc }) {
         ${module.summary ? `<div class="sub">${esc(module.summary)}</div>` : ""}
         ${data.notice ? `<p class="notice" style="margin-top:8px">${esc(data.notice)}</p>` : ""}
       </div>
+      <div class="stage-hud">
+        <div class="hud-prompt" data-prompt hidden></div>
+        <div class="hud-stats" data-stats></div>
+      </div>
       <div class="stage" data-stage>
-        <div class="stage-hud">
-          <div class="hud-prompt" data-prompt></div>
-          <div class="hud-stats" data-stats></div>
-        </div>
         ${debug ? `<div class="debug-badge" data-debug></div>` : ""}
       </div>
       <div class="stage-controls">
