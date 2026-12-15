@@ -20,7 +20,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 
 /** asset "procedural:<name>" → bundled stand-in; anything else is loaded as a GLB. */
-const PROCEDURAL = { m240b: () => import("../models/m240b_standin.js") };
+const PROCEDURAL = {
+  m240b: () => import("../models/m240b_standin.js"),
+  m249: () => import("../models/m249.js"),
+};
 
 const ORANGE = 0xff8a3d;
 const RED = 0xe5484d;

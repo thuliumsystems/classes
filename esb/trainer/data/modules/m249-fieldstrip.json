@@ -1,0 +1,147 @@
+{
+  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), M249 general disassembly. The 3D model is hand-built, so small details are simplified. Clear the weapon and be sure the bolt is forward first.",
+  "parts": {
+    "part_receiver": {
+      "name": "Receiver assembly",
+      "desc": "What remains after general disassembly. Carries the feed well, rear sight and gas cylinder. Stays on the bipod."
+    },
+    "part_stock": {
+      "name": "Stock assembly",
+      "desc": "Shoulder stock with a folding shoulder rest and a latch. It must fit securely on the receiver."
+    },
+    "part_buffer": {
+      "name": "Buffer, driving spring and guide rod",
+      "desc": "The hydraulic buffer with its yoke, and the driving spring on its guide rod. The spring is under tension."
+    },
+    "part_bolt": {
+      "name": "Bolt and operating rod",
+      "desc": "Come out together as a unit; the bolt can be separated from the operating rod afterwards. The cocking handle rides on this group."
+    },
+    "part_cover": {
+      "name": "Cover assembly",
+      "desc": "Covers the feed area. Held by a hinge pin and hinge pin latch. Has an accessory rail."
+    },
+    "part_feedtray": {
+      "name": "Hanger and feed tray",
+      "desc": "Guides the belted ammunition into position for feeding."
+    },
+    "part_barrel": {
+      "name": "Barrel assembly",
+      "desc": "Quick-change barrel with a carrying handle and a flash hider. Released with the spring detent and barrel lock."
+    },
+    "part_trigger": {
+      "name": "Trigger mechanism and grip",
+      "desc": "Pistol grip with the trigger mechanism. Held by a front pin and a flat leaf spring."
+    },
+    "part_forearm": {
+      "name": "Forearm assembly",
+      "desc": "Lower handguard under the barrel. Has internal ribs that must not be damaged."
+    }
+  },
+  "disassembly": [
+    {
+      "id": "step_01",
+      "part": "part_stock",
+      "prompt": "Remove the stock assembly.",
+      "detail": "Make sure the bolt is forward. Raise the shoulder rest, put a cleaning rod in the hole to release the latch, and pull the stock off the receiver.",
+      "move": [
+        -0.2,
+        0.0,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_02",
+      "part": "part_buffer",
+      "prompt": "Remove the buffer, driving spring and guide rod.",
+      "detail": "Press the rear of the buffer, pull up and out on the yoke, then pull the guide rod and driving spring out of the rear. Keep your hand clear: it is under tension.",
+      "move": [
+        -0.1,
+        0.22,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_03",
+      "part": "part_bolt",
+      "prompt": "Remove the bolt and operating rod assembly.",
+      "detail": "Open the cover, push the bolt face rearward until the assembly clears the rear of the receiver, then pull it out as a unit.",
+      "move": [
+        -0.6,
+        0.06,
+        0
+      ],
+      "durationMs": 700,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_04",
+      "part": "part_cover",
+      "prompt": "Remove the cover assembly.",
+      "detail": "Use a cleaning rod to unlatch the hinge pin latch, remove the latch and the hinge pin, then lift off the cover.",
+      "move": [
+        0,
+        0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_05",
+      "part": "part_feedtray",
+      "prompt": "Remove the hanger and feed tray.",
+      "detail": "Lift the hanger and cartridge feed tray assembly out of the receiver.",
+      "move": [
+        0,
+        0.18,
+        0
+      ],
+      "durationMs": 500,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_06",
+      "part": "part_barrel",
+      "prompt": "Remove the barrel assembly.",
+      "detail": "Push in the spring detent, raise the barrel lock and take the barrel off.",
+      "move": [
+        0.3,
+        0.14,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_07",
+      "part": "part_trigger",
+      "prompt": "Remove the trigger mechanism and grip.",
+      "detail": "Push in and remove the flat leaf spring, push out the front pin, slide the assembly slightly forward and pull it out.",
+      "move": [
+        -0.1,
+        -0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    },
+    {
+      "id": "step_08",
+      "part": "part_forearm",
+      "prompt": "Remove the forearm assembly.",
+      "detail": "Push a cleaning rod through the round opening to press the spring, then lift and slide the forearm off the receiver.",
+      "move": [
+        0.15,
+        0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
+    }
+  ]
+}

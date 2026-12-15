@@ -1,0 +1,48 @@
+{
+  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), M249 general disassembly, paraphrased.",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Clear the weapon and confirm the bolt is forward"
+    },
+    {
+      "id": "s2",
+      "text": "Remove the stock assembly",
+      "detail": "Raise the shoulder rest, release the latch with a cleaning rod, pull the stock off."
+    },
+    {
+      "id": "s3",
+      "text": "Remove the buffer, driving spring and guide rod",
+      "detail": "Pull up and out on the yoke, then pull the guide rod and spring out of the rear."
+    },
+    {
+      "id": "s4",
+      "text": "Remove the bolt and operating rod assembly",
+      "detail": "Push the bolt face rearward until the unit clears the receiver, pull it out."
+    },
+    {
+      "id": "s5",
+      "text": "Remove the cover assembly",
+      "detail": "Unlatch the hinge pin latch, remove the latch and hinge pin."
+    },
+    {
+      "id": "s6",
+      "text": "Remove the hanger and feed tray"
+    },
+    {
+      "id": "s7",
+      "text": "Remove the barrel assembly",
+      "detail": "Push in the spring detent, raise the barrel lock."
+    },
+    {
+      "id": "s8",
+      "text": "Remove the trigger mechanism and grip",
+      "detail": "Remove the flat leaf spring, push out the front pin, slide forward and out."
+    },
+    {
+      "id": "s9",
+      "text": "Remove the forearm assembly",
+      "detail": "Press the spring through the round opening, lift and slide the forearm off."
+    }
+  ]
+}

@@ -22,6 +22,27 @@
       "dataFile": "data/modules/m240b-order.json"
     },
     {
+      "id": "m249-fieldstrip",
+      "category": "weapons",
+      "title": "M249 — Field Strip (3D)",
+      "summary": "Inspect, disassemble and reassemble by tapping the right group, in the FM 3-22.68 order.",
+      "type": "viewer3d",
+      "dataFile": "data/modules/m249-fieldstrip.json",
+      "asset": "procedural:m249",
+      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68, M249 general disassembly.",
+      "references": [
+        "FM 3-22.68, Crew-Served Machine Guns 5.56-mm and 7.62-mm, chapter 2 (M249), general disassembly"
+      ]
+    },
+    {
+      "id": "m249-order",
+      "category": "weapons",
+      "title": "M249 — Field Strip Order",
+      "summary": "Tap the field-strip steps in the FM 3-22.68 order (2D).",
+      "type": "sequence",
+      "dataFile": "data/modules/m249-order.json"
+    },
+    {
       "id": "m17-fieldstrip-order",
       "category": "weapons",
       "title": "M17 — Field Strip Order",
