@@ -4,12 +4,22 @@
       "id": "m240b-fieldstrip",
       "category": "weapons",
       "title": "M240B — Field Strip (3D)",
-      "summary": "Inspect, disassemble and reassemble by tapping the right group. Stand-in model.",
+      "summary": "Inspect, disassemble and reassemble by tapping the right group, in the FM 3-22.68 order.",
       "type": "viewer3d",
       "dataFile": "data/modules/m240b-fieldstrip.json",
       "asset": "procedural:m240b",
-      "source": "Generic stand-in geometry (no third-party asset). Sequence pending TM verification.",
-      "references": ["Operator's manual for the M240B (confirm the exact TM number and its distribution statement)"]
+      "source": "Procedural model built for this trainer (no third-party asset). Sequence: FM 3-22.68 para 3-7.",
+      "references": [
+        "FM 3-22.68, Crew-Served Machine Guns 5.56-mm and 7.62-mm, chapter 3 (M240B), general disassembly"
+      ]
+    },
+    {
+      "id": "m240b-order",
+      "category": "weapons",
+      "title": "M240B — Field Strip Order",
+      "summary": "Tap the field-strip steps in the FM 3-22.68 order (2D).",
+      "type": "sequence",
+      "dataFile": "data/modules/m240b-order.json"
     },
     {
       "id": "m17-fieldstrip-order",
@@ -42,7 +52,11 @@
       "summary": "The original 16-slide overview of every ESB phase.",
       "type": "reference",
       "links": [
-        { "label": "Open the slideshow", "href": "../index.html", "note": "AFT, Land Nav, Weapons, Medical, Patrol, Comms, CBRN, Ruck March." }
+        {
+          "label": "Open the slideshow",
+          "href": "../index.html",
+          "note": "AFT, Land Nav, Weapons, Medical, Patrol, Comms, CBRN, Ruck March."
+        }
       ]
     }
   ]

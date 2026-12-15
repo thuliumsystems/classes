@@ -9,3 +9,7 @@
 # kept locally as reference only, so they stay out of the Pages repo.
 netplus/*.pptx
 netplus/*.pdf
+
+# Manuais militares com distribuição restrita (TM/FM) - nunca publicar
+esb/TM *.pdf
+esb/*.pdf

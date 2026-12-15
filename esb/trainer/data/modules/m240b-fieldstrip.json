@@ -1,72 +1,130 @@
 {
-  "notice": "Stand-in model and a GENERIC strip order for engine testing. The real operator sequence must be confirmed against the official manual before you rely on it.",
+  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), general disassembly. The 3D model is hand-built, so small details are simplified. Clear the weapon first and be sure the bolt is forward before disassembly.",
   "parts": {
     "part_receiver": {
       "name": "Receiver assembly",
-      "desc": "The main body. Holds the moving parts, carries the trigger housing and mounts to the tripod. It stays on the tripod during the strip."
-    },
-    "part_cover": {
-      "name": "Cover and feed tray assembly",
-      "desc": "Hinged cover over the feed area. Lifts to expose the bolt."
+      "desc": "Supports every major component and houses the action. Cam ways inside control how the weapon functions. Has a forward integral mounting rail on the M240B. Stays on the bipod during the strip."
     },
     "part_barrel": {
       "name": "Barrel assembly",
-      "desc": "Quick-change barrel with carrying handle, so it can be swapped to manage heat."
-    },
-    "part_stock": {
-      "name": "Buttstock and buffer assembly",
-      "desc": "Rear group: the shoulder stock and the buffer that absorbs recoil."
-    },
-    "part_bolt": {
-      "name": "Bolt and operating rod assembly",
-      "desc": "The moving group that cycles in the receiver; the charging handle is on this group."
+      "desc": "Houses the cartridge for firing and directs the projectile. Quick-change: the carrying handle works with the barrel release. The M240B barrel carries a heat shield, and barrels are rotated to manage heat."
     },
     "part_trigger": {
       "name": "Trigger housing assembly",
-      "desc": "Trigger mechanism and pistol grip, under the receiver."
+      "desc": "Controls the firing of the machine gun. Includes the pistol grip, trigger guard and trigger. Held by a spring pin."
+    },
+    "part_stock": {
+      "name": "Buttstock and buffer assembly",
+      "desc": "The M240B buttstock holds the hydraulic buffer, which absorbs recoil at the end of the bolt and operating rod's rearward travel."
+    },
+    "part_spring": {
+      "name": "Driving spring rod assembly",
+      "desc": "Provides the energy that returns the bolt and operating rod assembly to the firing position."
+    },
+    "part_bolt": {
+      "name": "Bolt and operating rod assembly",
+      "desc": "Feeds, chambers, fires, extracts and ejects cartridges, using the propelling gases for power. The cocking handle rides on this group."
+    },
+    "part_cover": {
+      "name": "Cover assembly",
+      "desc": "Feeds the linked belt and holds cartridges in position for stripping, feeding and chambering. Has an integral sight-mounting rail."
+    },
+    "part_feedtray": {
+      "name": "Feed tray",
+      "desc": "Guides the cartridges into position to help chambering."
     }
   },
   "disassembly": [
     {
       "id": "step_01",
-      "part": "part_cover",
-      "prompt": "Remove the cover and feed tray assembly.",
-      "move": [0, 0.14, 0],
-      "rotate": [0, 0, -65],
-      "durationMs": 650,
-      "source": "Stand-in order — verify against the operator's manual"
+      "part": "part_stock",
+      "prompt": "Remove the buttstock and buffer assembly.",
+      "detail": "Depress the back plate latch under the buttstock where it joins the receiver, then slide the buttstock straight up and off.",
+      "move": [
+        0,
+        0.24,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
       "id": "step_02",
-      "part": "part_barrel",
-      "prompt": "Remove the barrel assembly.",
-      "move": [0.34, 0, 0],
-      "durationMs": 550,
-      "source": "Stand-in order — verify against the operator's manual"
+      "part": "part_spring",
+      "prompt": "Remove the driving spring rod assembly.",
+      "detail": "Push the rod assembly forward and up to free its retaining stud, then pull it rearward out of the receiver. Keep your face away: it is under tension.",
+      "move": [
+        -0.1,
+        0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
       "id": "step_03",
-      "part": "part_stock",
-      "prompt": "Remove the buttstock and buffer assembly.",
-      "move": [-0.32, 0, 0],
-      "durationMs": 550,
-      "source": "Stand-in order — verify against the operator's manual"
+      "part": "part_bolt",
+      "prompt": "Remove the bolt and operating rod assembly.",
+      "detail": "Pull the cocking handle to the rear, push the bolt face rearward until the assembly shows at the rear of the receiver, then pull it out. Return the cocking handle forward. (Pulling the trigger may be needed to release the bolt.)",
+      "move": [
+        -0.6,
+        0.06,
+        0
+      ],
+      "durationMs": 700,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
       "id": "step_04",
-      "part": "part_bolt",
-      "prompt": "Remove the bolt and operating rod assembly.",
-      "move": [-0.46, 0, 0],
-      "durationMs": 650,
-      "source": "Stand-in order — verify against the operator's manual"
+      "part": "part_trigger",
+      "prompt": "Remove the trigger housing assembly.",
+      "detail": "Depress and remove the spring pin (pins go right to left), rotate the rear of the housing down, free its front notch from the receiver, and remove it.",
+      "move": [
+        -0.1,
+        -0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
       "id": "step_05",
-      "part": "part_trigger",
-      "prompt": "Remove the trigger housing assembly.",
-      "move": [0, -0.26, 0],
-      "durationMs": 550,
-      "source": "Stand-in order — verify against the operator's manual"
+      "part": "part_cover",
+      "prompt": "Remove the cover assembly.",
+      "detail": "Close the cover, depress and remove its spring pin, then depress the cover latches and lift the cover up and off.",
+      "move": [
+        0,
+        0.2,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
+    },
+    {
+      "id": "step_06",
+      "part": "part_feedtray",
+      "prompt": "Remove the feed tray.",
+      "detail": "Lift the feed tray out of the receiver.",
+      "move": [
+        0,
+        0.18,
+        0
+      ],
+      "durationMs": 500,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
+    },
+    {
+      "id": "step_07",
+      "part": "part_barrel",
+      "prompt": "Remove the barrel assembly.",
+      "detail": "With the carrying handle on the right side, depress and hold the barrel locking latch on the left of the receiver, rotate the handle upright (without pulling up on the barrel release), then push forward and lift the barrel off.",
+      "move": [
+        0.28,
+        0.14,
+        0
+      ],
+      "durationMs": 600,
+      "source": "FM 3-22.68, para 3-7 (general disassembly)"
     }
   ]
 }

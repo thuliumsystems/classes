@@ -1,0 +1,44 @@
+{
+  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), general disassembly, paraphrased.",
+  "steps": [
+    {
+      "id": "s1",
+      "text": "Clear the machine gun and confirm the bolt is forward",
+      "detail": "Safe, pull the cocking handle and check the bolt locked rear, return it forward, raise the cover and do the four-point safety check."
+    },
+    {
+      "id": "s2",
+      "text": "Remove the buttstock and buffer assembly",
+      "detail": "Depress the back plate latch and slide the buttstock straight up."
+    },
+    {
+      "id": "s3",
+      "text": "Remove the driving spring rod assembly",
+      "detail": "Push forward and up to free the retaining stud, then pull rearward. It is under tension."
+    },
+    {
+      "id": "s4",
+      "text": "Remove the bolt and operating rod assembly",
+      "detail": "Pull the cocking handle back, push the bolt face rearward, remove the assembly from the rear of the receiver."
+    },
+    {
+      "id": "s5",
+      "text": "Remove the trigger housing assembly",
+      "detail": "Remove the spring pin (right to left), rotate the rear of the housing down and take it out."
+    },
+    {
+      "id": "s6",
+      "text": "Remove the cover assembly",
+      "detail": "Close the cover, remove the spring pin, depress the cover latches and lift the cover off."
+    },
+    {
+      "id": "s7",
+      "text": "Remove the feed tray"
+    },
+    {
+      "id": "s8",
+      "text": "Remove the barrel assembly",
+      "detail": "Handle to the right, hold the barrel locking latch, rotate the handle upright, push forward and lift."
+    }
+  ]
+}

@@ -165,9 +165,14 @@ export async function mount(root, { module, data, progress, esc }) {
 
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0006;
-  scene.add(sun, sun.target);
+  sun.shadow.normalBias = 0.004;
+  // Cool rim light from behind: separates dark metal from the dark background.
+  const rim = new THREE.DirectionalLight(0xa8c0ff, 1.1);
+  const rimTarget = new THREE.Object3D();
+  rim.target = rimTarget;
+  scene.add(sun, sun.target, rim, rimTarget);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -335,6 +340,8 @@ export async function mount(root, { module, data, progress, esc }) {
 
   sun.position.copy(sphere.center).add(new THREE.Vector3(0.9, 2.2, 1.4).multiplyScalar(sphere.radius));
   sun.target.position.copy(sphere.center);
+  rim.position.copy(sphere.center).add(new THREE.Vector3(-1.2, 1.4, -1.6).multiplyScalar(sphere.radius));
+  rimTarget.position.copy(sphere.center);
   const sc = sun.shadow.camera;
   sc.left = sc.bottom = -sphere.radius * 1.6;
   sc.right = sc.top = sphere.radius * 1.6;
@@ -346,34 +353,49 @@ export async function mount(root, { module, data, progress, esc }) {
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 1, 10); // near/far are set once the camera is framed
 
-  const home = { pos: new THREE.Vector3(), target: sphere.center.clone() };
   const HOME_DIR = new THREE.Vector3(0.4, 0.7, 0.85).normalize();
-  const corners = [];
-  for (const x of [sceneBox.min.x, sceneBox.max.x])
-    for (const y of [sceneBox.min.y, sceneBox.max.y])
-      for (const z of [sceneBox.min.z, sceneBox.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  // Two framings: the assembled weapon up close, and the whole scene (weapon + tray).
+  const homeGun = { pos: new THREE.Vector3(), target: fullBox.getCenter(new THREE.Vector3()), dir: HOME_DIR };
+  // The tray reads better from higher up, so the parts don't hide each other.
+  const homeFull = { pos: new THREE.Vector3(), target: sphere.center.clone(), dir: new THREE.Vector3(0.1, 1.0, 0.5).normalize() };
+  const curHome = () => (S.phase === "inspect" ? homeGun : homeFull);
 
-  /** Closest distance (binary search) at which every corner of the scene box is inside the view. */
-  function frameHome() {
+  const cornersOf = (b) => {
+    const out = [];
+    for (const x of [b.min.x, b.max.x])
+      for (const y of [b.min.y, b.max.y])
+        for (const z of [b.min.z, b.max.z]) out.push(new THREE.Vector3(x, y, z));
+    return out;
+  };
+
+  /** Closest distance (binary search) at which every corner of `box` is inside the view. */
+  function fitDistance(box, h, margin) {
+    const corners = cornersOf(box);
     const fits = (d) => {
-      camera.position.copy(home.target).addScaledVector(HOME_DIR, d);
-      camera.lookAt(home.target);
+      camera.position.copy(h.target).addScaledVector(h.dir, d);
+      camera.lookAt(h.target);
       camera.updateMatrixWorld(true);
       camera.updateProjectionMatrix();
       return corners.every((c) => {
         const v = c.clone().project(camera);
-        return Math.abs(v.x) <= 0.94 && Math.abs(v.y) <= 0.94 && v.z < 1;
+        return Math.abs(v.x) <= margin && Math.abs(v.y) <= margin && v.z < 1;
       });
     };
-    let lo = sphere.radius * 0.4;
+    let lo = 0.2;
     let hi = sphere.radius * 8;
     for (let i = 0; i < 24; i++) {
       const mid = (lo + hi) / 2;
       if (fits(mid)) hi = mid;
       else lo = mid;
     }
-    home.pos.copy(home.target).addScaledVector(HOME_DIR, hi);
-    controls.minDistance = sphere.radius * 0.3;
+    h.pos.copy(h.target).addScaledVector(h.dir, hi);
+    return hi;
+  }
+
+  function frameHome() {
+    fitDistance(fullBox, homeGun, 0.9);
+    const hi = fitDistance(sceneBox, homeFull, 0.94);
+    controls.minDistance = 0.25;
     controls.maxDistance = hi * 2.2;
     scene.fog.near = hi * 0.9;
     scene.fog.far = hi * 2.1;
@@ -381,10 +403,22 @@ export async function mount(root, { module, data, progress, esc }) {
   }
 
   function resetView() {
-    camera.position.copy(home.pos);
-    controls.target.copy(home.target);
+    const h = curHome();
+    camera.position.copy(h.pos);
+    controls.target.copy(h.target);
     controls.update();
     requestRender();
+  }
+
+  /** Smoothly move the camera to a framing (used when the phase changes). */
+  function flyTo(h) {
+    const p0 = camera.position.clone();
+    const t0 = controls.target.clone();
+    return animate(650, (k) => {
+      camera.position.lerpVectors(p0, h.pos, k);
+      controls.target.lerpVectors(t0, h.target, k);
+      controls.update();
+    });
   }
 
   function zoomBy(f) {
@@ -538,6 +572,7 @@ export async function mount(root, { module, data, progress, esc }) {
     }
     clearTints();
     Object.assign(S, { phase: "inspect", step: 0, selected: null, err: { dis: 0, re: 0 }, ms: { dis: null, re: null }, t0: 0 });
+    flyTo(homeGun);
     refresh();
   }
 
@@ -556,6 +591,7 @@ export async function mount(root, { module, data, progress, esc }) {
     S.t0 = performance.now();
     if (phase === "disassembly") S.err.dis = 0;
     else S.err.re = 0;
+    flyTo(homeFull);
     enterStep();
   }
 
@@ -692,7 +728,11 @@ export async function mount(root, { module, data, progress, esc }) {
       promptEl.hidden = false;
       promptEl.innerHTML = `<span class="step-n">${S.phase === "disassembly" ? "DISASSEMBLY" : "REASSEMBLY"} · STEP ${S.step + 1}/${total}</span>${esc(
         S.phase === "reassembly" ? st.prompt.replace(/^Remove/i, "Install") : st.prompt
-      )}`;
+      )}${
+        S.phase === "disassembly" && S.mode === "study" && st.detail
+          ? `<span class="step-detail">${esc(st.detail)}</span>`
+          : ""
+      }`;
     } else {
       promptEl.hidden = true;
     }
