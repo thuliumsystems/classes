@@ -32,7 +32,6 @@ const PROCEDURAL = {
 
 const ORANGE = 0xff8a3d;
 const RED = 0xe5484d;
-const TRAY_MS = 450;
 const TAP_SLOP_PX = 5;
 
 const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
@@ -45,43 +44,7 @@ const fmtTime = (ms) => {
   return `${m}:${(t - m * 60).toFixed(1).padStart(4, "0")}`;
 };
 
-/* ---------------- procedural workbench textures ---------------- */
-
-function makeMatTexture() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 512;
-  const g = c.getContext("2d");
-  g.fillStyle = "#19201c";
-  g.fillRect(0, 0, 512, 512);
-  // Subtle armorer's rubber mat grid
-  g.strokeStyle = "rgba(142, 160, 147, 0.08)";
-  g.lineWidth = 1;
-  for (let i = 0; i <= 512; i += 32) {
-    g.beginPath();
-    g.moveTo(i, 0);
-    g.lineTo(i, 512);
-    g.stroke();
-    g.beginPath();
-    g.moveTo(0, i);
-    g.lineTo(512, i);
-    g.stroke();
-  }
-  // Fine rubber speckle
-  const img = g.getImageData(0, 0, 512, 512);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const n = ((i * 2654435761) >>> 24) % 11 - 5;
-    img.data[i] = Math.max(0, Math.min(255, img.data[i] + n));
-    img.data[i + 1] = Math.max(0, Math.min(255, img.data[i + 1] + n));
-    img.data[i + 2] = Math.max(0, Math.min(255, img.data[i + 2] + n));
-  }
-  g.putImageData(img, 0, 0);
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(3, 2);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
+/* ---------------- procedural ground texture ---------------- */
 
 function makeBenchTexture() {
   const c = document.createElement("canvas");
@@ -195,18 +158,22 @@ export async function mount(root, { module, data, progress, esc }) {
   /* ---------- DOM ---------- */
   root.innerHTML = `
     <div class="stage-wrap">
-      <div class="module-head">
-        <h1>${esc(module.title)}</h1>
-        ${module.summary ? `<div class="sub">${esc(module.summary)}</div>` : ""}
-        ${data.notice ? `<p class="notice" style="margin-top:8px">${esc(data.notice)}</p>` : ""}
+      <div class="module-head module-head-compact">
+        <div class="head-row">
+          <h1>${esc(module.title)}</h1>
+          <div class="phase-rail" data-rail></div>
+        </div>
+        ${data.notice ? `<p class="notice">${esc(data.notice)}</p>` : ""}
       </div>
-      <div class="phase-rail" data-rail></div>
       <div class="stage-hud">
         <div class="hud-prompt" data-prompt hidden></div>
         <div class="hud-stats" data-stats></div>
       </div>
-      <div class="stage" data-stage>
-        ${debug ? `<div class="debug-badge" data-debug></div>` : ""}
+      <div class="stage-grid">
+        <div class="stage" data-stage>
+          ${debug ? `<div class="debug-badge" data-debug></div>` : ""}
+        </div>
+        <aside class="parts-dock" data-dock aria-label="Removed parts tray"></aside>
       </div>
       <div class="stage-controls">
         <div class="mode-pills" role="group" aria-label="Mode">
@@ -227,6 +194,7 @@ export async function mount(root, { module, data, progress, esc }) {
     </div>`;
 
   const stage = root.querySelector("[data-stage]");
+  const dockEl = root.querySelector("[data-dock]");
   const railEl = root.querySelector("[data-rail]");
   const promptEl = root.querySelector("[data-prompt]");
   const statsEl = root.querySelector("[data-stats]");
@@ -368,90 +336,12 @@ export async function mount(root, { module, data, progress, esc }) {
     });
   }
 
-  /* ---------- armorer's mat + bench + framing ---------- */
+  /* ---------- ground + framing (no bulky 3D table; removed parts go to virtual side dock) ---------- */
   const fullBox = new THREE.Box3().setFromObject(model);
-  const movers = steps.map((s) => parts.get(s.part));
-  const trayGroup = new THREE.Group();
-  scene.add(trayGroup);
-
-  (function buildTray() {
-    const GAP = 0.12;
-    const MARGIN = 0.1;
-    const maxW = Math.max(1.7, (fullBox.max.x - fullBox.min.x) * 1.15);
-    const rows = [];
-    let row = { items: [], w: 0, d: 0 };
-    for (const p of movers) {
-      const w = p.restBox.max.x - p.restBox.min.x;
-      const d = p.restBox.max.z - p.restBox.min.z;
-      if (row.items.length && row.w + GAP + w > maxW) {
-        rows.push(row);
-        row = { items: [], w: 0, d: 0 };
-      }
-      row.w += (row.items.length ? GAP : 0) + w;
-      row.d = Math.max(row.d, d);
-      row.items.push({ p, w });
-    }
-    rows.push(row);
-
-    const trayW = Math.max(...rows.map((r) => r.w)) + MARGIN * 2;
-    const trayD = rows.reduce((a, r) => a + r.d, 0) + GAP * (rows.length - 1) + MARGIN * 2;
-    const cx = (fullBox.min.x + fullBox.max.x) / 2;
-    const zFront = fullBox.max.z + 0.14;
-    const top = fullBox.min.y + 0.32;
-
-    let zc = zFront + MARGIN;
-    for (const r of rows) {
-      const rowZ = zc + r.d / 2;
-      let x = cx - r.w / 2;
-      for (const { p, w } of r.items) {
-        const c = p.restBox.getCenter(new THREE.Vector3());
-        p.tray.pos.set(p.rest.pos.x + (x + w / 2 - c.x), p.rest.pos.y + (top - p.restBox.min.y), p.rest.pos.z + (rowZ - c.z));
-        x += w + GAP;
-      }
-      zc += r.d + GAP;
-    }
-
-    const matTex = makeMatTexture();
-    const slabMat = new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.86, metalness: 0.08, envMapIntensity: 0.5 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x262e29, roughness: 0.55, metalness: 0.55 });
-    const legMat = new THREE.MeshStandardMaterial({ color: 0x232a26, roughness: 0.6, metalness: 0.5 });
-
-    const cz = zFront + trayD / 2;
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(trayW, 0.028, trayD), slabMat);
-    slab.position.set(cx, top - 0.014, cz);
-    slab.castShadow = slab.receiveShadow = true;
-    trayGroup.add(slab);
-
-    // Raised lip around armorer's parts tray
-    const lipH = 0.012;
-    const lipT = 0.014;
-    for (const sz of [-1, 1]) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(trayW, lipH, lipT), trimMat);
-      b.position.set(cx, top + lipH / 2 - 0.002, cz + sz * (trayD / 2 - lipT / 2));
-      b.castShadow = b.receiveShadow = true;
-      trayGroup.add(b);
-    }
-    for (const sx of [-1, 1]) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(lipT, lipH, trayD - lipT * 2), trimMat);
-      b.position.set(cx + sx * (trayW / 2 - lipT / 2), top + lipH / 2 - 0.002, cz);
-      b.castShadow = b.receiveShadow = true;
-      trayGroup.add(b);
-    }
-    for (const sx of [-1, 1]) {
-      for (const sz of [-1, 1]) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.038, top - 0.028, 0.038), legMat);
-        leg.position.set(cx + sx * (trayW / 2 - 0.05), (top - 0.028) / 2, cz + sz * (trayD / 2 - 0.05));
-        leg.castShadow = true;
-        trayGroup.add(leg);
-      }
-    }
-  })();
-
-  const sceneBox = new THREE.Box3().setFromObject(scene);
-  const sphere = sceneBox.getBoundingSphere(new THREE.Sphere());
+  const sphere = fullBox.getBoundingSphere(new THREE.Sphere());
 
   const ground = new THREE.Mesh(
-    new THREE.CircleGeometry(sphere.radius * 5, 64),
+    new THREE.CircleGeometry(sphere.radius * 4.5, 64),
     new THREE.MeshStandardMaterial({ map: makeBenchTexture(), roughness: 0.92, metalness: 0.04, envMapIntensity: 0.35 })
   );
   ground.rotation.x = -Math.PI / 2;
@@ -477,10 +367,9 @@ export async function mount(root, { module, data, progress, esc }) {
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 1, 10);
 
-  const HOME_DIR = new THREE.Vector3(0.38, 0.65, 0.88).normalize();
+  const HOME_DIR = new THREE.Vector3(0.32, 0.48, 0.92).normalize();
   const homeGun = { pos: new THREE.Vector3(), target: fullBox.getCenter(new THREE.Vector3()), dir: HOME_DIR };
-  const homeFull = { pos: new THREE.Vector3(), target: sphere.center.clone(), dir: new THREE.Vector3(0.1, 1.0, 0.5).normalize() };
-  const curHome = () => (["inspect", "clear", "cleared", "reassembled", "functionCheck", "done"].includes(S.phase) ? homeGun : homeFull);
+  const curHome = () => homeGun;
 
   const cornersOf = (b) => {
     const out = [];
@@ -514,12 +403,11 @@ export async function mount(root, { module, data, progress, esc }) {
   }
 
   function frameHome() {
-    fitDistance(fullBox, homeGun, 0.9);
-    const hi = fitDistance(sceneBox, homeFull, 0.94);
-    controls.minDistance = 0.25;
-    controls.maxDistance = hi * 2.2;
-    scene.fog.near = hi * 0.9;
-    scene.fog.far = hi * 2.2;
+    const hi = fitDistance(fullBox, homeGun, 0.88);
+    controls.minDistance = 0.22;
+    controls.maxDistance = hi * 2.4;
+    scene.fog.near = hi * 1.1;
+    scene.fog.far = hi * 2.8;
     resetView();
   }
 
@@ -627,6 +515,7 @@ export async function mount(root, { module, data, progress, esc }) {
     step: 0,
     busy: false,
     selected: null,
+    wrongDock: null,
     labelsOn: false,
     low: false,
     err: { clear: 0, dis: 0, re: 0, check: 0 },
@@ -672,12 +561,14 @@ export async function mount(root, { module, data, progress, esc }) {
   async function animateOut(p, st) {
     const out = poseFrom(p, st.move, st.rotate);
     await animatePart(p, out.pos, out.rot, st.durationMs ?? 500);
-    await animatePart(p, p.tray.pos, p.rest.rot, TRAY_MS, 0.12);
+    p.obj.visible = false;
   }
 
   async function animateIn(p, st) {
     const out = poseFrom(p, st.move, st.rotate);
-    await animatePart(p, out.pos, out.rot, TRAY_MS, 0.12);
+    p.obj.position.copy(out.pos);
+    p.obj.rotation.set(out.rot.x, out.rot.y, out.rot.z);
+    p.obj.visible = true;
     await animatePart(p, p.rest.pos, p.rest.rot, st.durationMs ?? 500);
   }
 
@@ -727,6 +618,7 @@ export async function mount(root, { module, data, progress, esc }) {
     for (const p of parts.values()) {
       p.obj.position.copy(p.rest.pos);
       p.obj.rotation.set(p.rest.rot.x, p.rest.rot.y, p.rest.rot.z);
+      p.obj.visible = true;
       p.state = "installed";
     }
     clearTints();
@@ -745,7 +637,7 @@ export async function mount(root, { module, data, progress, esc }) {
   function enterStep() {
     clearTints();
     const st = currentStep();
-    if (st && S.mode === "study") setBase(parts.get(st.part), ORANGE);
+    if (st && S.mode === "study" && S.phase !== "reassembly") setBase(parts.get(st.part), ORANGE);
     refresh();
   }
 
@@ -759,7 +651,7 @@ export async function mount(root, { module, data, progress, esc }) {
     else if (phase === "disassembly") S.err.dis = 0;
     else if (phase === "reassembly") S.err.re = 0;
     else if (phase === "functionCheck") S.err.check = 0;
-    flyTo(phase === "clear" || phase === "functionCheck" ? homeGun : homeFull);
+    flyTo(homeGun);
     enterStep();
   }
 
@@ -844,7 +736,8 @@ export async function mount(root, { module, data, progress, esc }) {
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     scene.updateMatrixWorld(true);
-    const hit = ray.intersectObjects(pickMeshes, false)[0];
+    const visibleMeshes = pickMeshes.filter((m) => parts.get(m.userData.partId)?.obj.visible);
+    const hit = ray.intersectObjects(visibleMeshes, false)[0];
     return hit ? parts.get(hit.object.userData.partId) : null;
   }
 
@@ -950,11 +843,34 @@ export async function mount(root, { module, data, progress, esc }) {
     return "";
   }
 
+  function renderDock() {
+    const removed = steps.map((s, i) => ({ idx: i + 1, p: parts.get(s.part) })).filter(({ p }) => p.state === "tray");
+    const st = currentStep();
+    const targetId = S.phase === "reassembly" && st ? st.part : null;
+    const header = `<div class="dock-head"><span>Parts tray</span><span class="dock-count">${removed.length}/${steps.length}</span></div>`;
+    if (!removed.length) {
+      dockEl.innerHTML = `${header}<div class="dock-empty">Removed groups appear here in order.</div>`;
+      return;
+    }
+    dockEl.innerHTML = `${header}<div class="dock-list">${removed
+      .map(({ idx, p }) => {
+        const isNext = S.mode === "study" && targetId === p.id;
+        const isSel = !guided() && S.selected === p;
+        const isWrong = S.wrongDock === p.id;
+        return `<button type="button" class="dock-item${isNext ? " is-next" : ""}${isSel ? " is-sel" : ""}${isWrong ? " is-wrong" : ""}" data-dock-part="${esc(p.id)}">
+          <span class="dock-idx">${idx}</span>
+          <span class="dock-name">${esc(p.name)}</span>
+        </button>`;
+      })
+      .join("")}</div>`;
+  }
+
   function refresh() {
     const vis = labelsVisible();
-    for (const p of parts.values()) p.label.visible = vis || (!guided() && p === S.selected);
+    for (const p of parts.values()) p.label.visible = p.obj.visible && (vis || (!guided() && p === S.selected));
 
     renderRail();
+    renderDock();
 
     // prompt (HUD)
     const st = currentStep();
@@ -1070,6 +986,31 @@ export async function mount(root, { module, data, progress, esc }) {
   }
 
   const onControls = (e) => {
+    const dockBtn = e.target.closest("[data-dock-part]");
+    if (dockBtn) {
+      if (S.busy) return;
+      const p = parts.get(dockBtn.dataset.dockPart);
+      if (!p) return;
+      if (S.phase === "reassembly") {
+        const target = parts.get(currentStep().part);
+        if (p === target) return completeStep();
+        S.err.re++;
+        S.wrongDock = p.id;
+        const id = setTimeout(() => {
+          if (S.wrongDock === p.id) S.wrongDock = null;
+          flashTimers.delete(id);
+          refresh();
+        }, 380);
+        flashTimers.add(id);
+        return refresh();
+      }
+      if (!guided()) {
+        if (S.selected) setBase(S.selected, null);
+        S.selected = S.selected === p ? null : p;
+        refresh();
+      }
+      return;
+    }
     const mode = e.target.closest("[data-mode]");
     if (mode && !mode.disabled) {
       S.mode = mode.dataset.mode;
