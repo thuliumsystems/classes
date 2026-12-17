@@ -1,5 +1,5 @@
 /**
- * kit.js — shared procedural-modelling helpers for the weapon models.
+ * kit.js — shared procedural-modelling and PBR material helpers for weapon models.
  * Axes: +X = muzzle, +Y = up, +Z = weapon's right side. Metres. `A` = bore axis height.
  */
 import * as THREE from "three";
@@ -9,17 +9,97 @@ import { mergeGeometries as mergeRaw } from "three/addons/utils/BufferGeometryUt
 /** Rounded boxes are non-indexed while cylinders are indexed; merging needs them uniform. */
 export const merge = (list) => mergeRaw(list.map((g) => (g.index ? g.toNonIndexed() : g)));
 
-function grain(size, contrast, repeat) {
+/** Deterministic PRNG so surface grain looks consistent across reloads. */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Multi-scale mottled texture for parkerized steel or stippled polymer.
+ * Combines coarse oil/mottle variation with fine micro-grain.
+ */
+function mottleTexture({ size = 256, base = 155, fine = 28, coarse = 26, repeat = 3, seed = 11 }) {
+  const rand = mulberry32(seed);
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d");
+
+  // Coarse mottled layer (blurred smudges like manganese phosphate / CLP oil)
+  const low = document.createElement("canvas");
+  low.width = low.height = 32;
+  const lg = low.getContext("2d");
+  const limg = lg.createImageData(32, 32);
+  for (let i = 0; i < limg.data.length; i += 4) {
+    const v = Math.max(0, Math.min(255, base + (rand() - 0.5) * 2 * coarse));
+    limg.data[i] = limg.data[i + 1] = limg.data[i + 2] = v;
+    limg.data[i + 3] = 255;
+  }
+  lg.putImageData(limg, 0, 0);
+  g.imageSmoothingEnabled = true;
+  g.drawImage(low, 0, 0, size, size);
+
+  // Fine crystalline / stippled micro-grain
+  const img = g.getImageData(0, 0, size, size);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const d = (rand() - 0.5) * 2 * fine;
+    const v = Math.max(0, Math.min(255, img.data[i] + d));
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+  }
+  g.putImageData(img, 0, 0);
+
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeat, repeat);
+  t.anisotropy = 4;
+  return t;
+}
+
+/** Directional brushed / machined steel texture (subtle horizontal lathe/mill streaks). */
+function brushedTexture({ size = 256, base = 165, streak = 34, fine = 12, repeatX = 2, repeatY = 4, seed = 29 }) {
+  const rand = mulberry32(seed);
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d");
   const img = g.createImageData(size, size);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = 150 + (Math.random() - 0.5) * 2 * contrast;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 255;
+  for (let y = 0; y < size; y++) {
+    const rowBias = (rand() - 0.5) * 2 * streak;
+    let drift = 0;
+    for (let x = 0; x < size; x++) {
+      drift = drift * 0.88 + (rand() - 0.5) * 10;
+      const v = Math.max(0, Math.min(255, base + rowBias + drift + (rand() - 0.5) * 2 * fine));
+      const idx = (y * size + x) * 4;
+      img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = v;
+      img.data[idx + 3] = 255;
+    }
   }
   g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeatX, repeatY);
+  t.anisotropy = 4;
+  return t;
+}
+
+/** Subtle ribbed rubber texture for recoil pads / grips. */
+function ribbedTexture({ size = 128, repeat = 4 }) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d");
+  g.fillStyle = "#888";
+  g.fillRect(0, 0, size, size);
+  for (let y = 0; y < size; y += 8) {
+    g.fillStyle = "#d0d0d0";
+    g.fillRect(0, y, size, 3);
+    g.fillStyle = "#505050";
+    g.fillRect(0, y + 3, size, 2);
+  }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(repeat, repeat);
@@ -28,21 +108,74 @@ function grain(size, contrast, repeat) {
 }
 
 export function kit(A) {
-  const fine = grain(256, 70, 3);
-  const polyG = grain(256, 110, 5);
-  const metal = (color, rough, met, bump = 0.6) =>
-    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: met, roughnessMap: fine, bumpMap: fine, bumpScale: bump });
+  const parkTex = mottleTexture({ size: 256, base: 155, fine: 24, coarse: 32, repeat: 3, seed: 101 });
+  const brushedTex = brushedTexture({ size: 256, base: 165, streak: 30, fine: 10, repeatX: 2, repeatY: 5, seed: 202 });
+  const polyTex = mottleTexture({ size: 256, base: 160, fine: 46, coarse: 16, repeat: 6, seed: 303 });
+  const ribTex = ribbedTexture({ size: 128, repeat: 4 });
+
+  const metal = (color, rough, met, { tex = parkTex, bump = 0.0014, coat = 0.14, coatRough = 0.55 } = {}) =>
+    new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: rough,
+      metalness: met,
+      roughnessMap: tex,
+      bumpMap: tex,
+      bumpScale: bump,
+      clearcoat: coat,
+      clearcoatRoughness: coatRough,
+      envMapIntensity: 1.05,
+    });
 
   const M = {
-    park: metal(0x4d5553, 0.55, 0.6),
-    black: metal(0x2f3436, 0.45, 0.62),
-    barrel: metal(0x40484b, 0.38, 0.75, 0.3),
-    steel: metal(0xb4bbc1, 0.28, 0.9, 0.25),
-    wear: metal(0x7d858b, 0.36, 0.85, 0.35),
-    poly: new THREE.MeshStandardMaterial({ color: 0x34373a, roughness: 0.82, metalness: 0, roughnessMap: polyG, bumpMap: polyG, bumpScale: 1.4 }),
-    od: new THREE.MeshStandardMaterial({ color: 0x4a5a3a, roughness: 0.8, metalness: 0, roughnessMap: polyG, bumpMap: polyG, bumpScale: 1.0 }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x1a1b1c, roughness: 0.95, metalness: 0 }),
-    hole: new THREE.MeshStandardMaterial({ color: 0x050606, roughness: 0.9, metalness: 0 }),
+    // Manganese phosphate / parkerized receiver steel (matte charcoal-olive gunmetal + CLP sheen)
+    park: metal(0x3f4745, 0.56, 0.72, { tex: parkTex, bump: 0.0016, coat: 0.12, coatRough: 0.68 }),
+    // Black oxide / anodized covers, rails, trigger guard
+    black: metal(0x202427, 0.44, 0.78, { tex: brushedTex, bump: 0.001, coat: 0.2, coatRough: 0.48 }),
+    // Blued / heat-treated heavy barrel steel
+    barrel: metal(0x2d3439, 0.34, 0.86, { tex: brushedTex, bump: 0.0008, coat: 0.24, coatRough: 0.38 }),
+    // Machined bright steel (bolt carrier, pins, springs, guide rod)
+    steel: metal(0xbfc7cd, 0.24, 0.94, { tex: brushedTex, bump: 0.0006, coat: 0.16, coatRough: 0.25 }),
+    // Worn / polished working steel (feed tray, operating rod, buffer)
+    wear: metal(0x78828a, 0.33, 0.88, { tex: brushedTex, bump: 0.001, coat: 0.15, coatRough: 0.4 }),
+    // Brass / bronze accent (gas regulator / extractor detail)
+    brass: metal(0xa88d52, 0.36, 0.85, { tex: brushedTex, bump: 0.0008, coat: 0.15, coatRough: 0.35 }),
+    // Military black molded polymer (buttstock, pistol grip, carry handle grip)
+    poly: new THREE.MeshPhysicalMaterial({
+      color: 0x26292b,
+      roughness: 0.78,
+      metalness: 0.03,
+      roughnessMap: polyTex,
+      bumpMap: polyTex,
+      bumpScale: 0.0018,
+      clearcoat: 0.06,
+      clearcoatRoughness: 0.75,
+      envMapIntensity: 0.75,
+    }),
+    // OD green military polymer (M249 forearm)
+    od: new THREE.MeshPhysicalMaterial({
+      color: 0x3f4e34,
+      roughness: 0.76,
+      metalness: 0.03,
+      roughnessMap: polyTex,
+      bumpMap: polyTex,
+      bumpScale: 0.0016,
+      clearcoat: 0.06,
+      clearcoatRoughness: 0.75,
+      envMapIntensity: 0.75,
+    }),
+    // Ribbed recoil pad / bipod feet rubber
+    rubber: new THREE.MeshStandardMaterial({
+      color: 0x151617,
+      roughness: 0.93,
+      metalness: 0.0,
+      bumpMap: ribTex,
+      bumpScale: 0.0016,
+      envMapIntensity: 0.4,
+    }),
+    // Deep recessed bore / port openings
+    hole: new THREE.MeshStandardMaterial({ color: 0x050606, roughness: 0.96, metalness: 0, envMapIntensity: 0.1 }),
+    // Safety red ring ("F" fire indicator on crossbolt safety)
+    safetyRed: new THREE.MeshStandardMaterial({ color: 0xb82824, roughness: 0.45, metalness: 0.1, envMapIntensity: 0.7 }),
   };
 
   const T = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
@@ -58,6 +191,10 @@ export function kit(A) {
     const g = new THREE.CylinderGeometry(r1, r0, len, seg, 1);
     g.rotateZ(-Math.PI / 2);
     return g.translate(x0 + len / 2, y, z);
+  };
+  const cylY = (r0, r1, len, x, y, z, seg = 16) => {
+    const g = new THREE.CylinderGeometry(r1, r0, len, seg, 1);
+    return g.translate(x, y, z);
   };
   const cylZ = (r, len, x, y, z, seg = 16) => {
     const g = new THREE.CylinderGeometry(r, r, len, seg, 1);
@@ -91,7 +228,7 @@ export function kit(A) {
   const strut = (a, b, r) => {
     const va = new THREE.Vector3(...a);
     const d = new THREE.Vector3(...b).sub(va);
-    const g = new THREE.CylinderGeometry(r, r, d.length(), 12);
+    const g = new THREE.CylinderGeometry(r, r, d.length(), 14);
     g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()));
     return g.translate(...va.clone().addScaledVector(d, 0.5).toArray());
   };
@@ -110,5 +247,5 @@ export function kit(A) {
     }
     return g;
   };
-  return { THREE, M, T, rbox, cylX, cylZ, rail, profile, coil, strut, mesh, makePart, merge };
+  return { THREE, M, T, rbox, cylX, cylY, cylZ, rail, profile, coil, strut, mesh, makePart, merge };
 }

@@ -80,7 +80,9 @@ export async function mount(root, { module, data, progress, esc }) {
       .map(
         (si) => `<button type="button" class="seq-card" data-si="${si}">
           <span class="idx">·</span>
-          <span class="txt">${esc(steps[si].text)}${steps[si].detail ? `<small>${esc(steps[si].detail)}</small>` : ""}</span>
+          <span class="txt">${steps[si].phase ? `<span class="seq-phase">${esc(steps[si].phase)}</span>` : ""}${esc(steps[si].text)}${
+          steps[si].detail ? `<small>${esc(steps[si].detail)}</small>` : ""
+        }</span>
         </button>`
       )
       .join("");

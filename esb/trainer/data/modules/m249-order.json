@@ -1,48 +1,88 @@
 {
-  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), M249 general disassembly, paraphrased.",
+  "notice": "Full step-by-step order from FM 3-22.68 (Chapter 2, M249): Clear -> General disassembly -> Reassembly -> Function check.",
   "steps": [
     {
       "id": "s1",
-      "text": "Clear the weapon and confirm the bolt is forward"
+      "phase": "Clear",
+      "text": "Pull the cocking handle to the rear, lock the bolt, return handle forward and place safety on SAFE",
+      "detail": "Push crossbolt safety left-to-right so the red ring is not visible."
     },
     {
       "id": "s2",
+      "phase": "Clear",
+      "text": "Raise the feed cover and perform the 4-point safety check",
+      "detail": "Inspect feed pawl assembly, feed tray (lift tray), chamber, and space between bolt face and chamber."
+    },
+    {
+      "id": "s3",
+      "phase": "Clear",
+      "text": "Close cover, place on FIRE, hold cocking handle, pull trigger and ease bolt forward",
+      "detail": "Confirm the bolt is forward before disassembly."
+    },
+    {
+      "id": "s4",
+      "phase": "Disassemble",
       "text": "Remove the stock assembly",
       "detail": "Raise the shoulder rest, release the latch with a cleaning rod, pull the stock off."
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "phase": "Disassemble",
       "text": "Remove the buffer, driving spring and guide rod",
       "detail": "Pull up and out on the yoke, then pull the guide rod and spring out of the rear."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "phase": "Disassemble",
       "text": "Remove the bolt and operating rod assembly",
       "detail": "Push the bolt face rearward until the unit clears the receiver, pull it out."
     },
     {
-      "id": "s5",
+      "id": "s7",
+      "phase": "Disassemble",
       "text": "Remove the cover assembly",
       "detail": "Unlatch the hinge pin latch, remove the latch and hinge pin."
     },
     {
-      "id": "s6",
+      "id": "s8",
+      "phase": "Disassemble",
       "text": "Remove the hanger and feed tray"
     },
     {
-      "id": "s7",
+      "id": "s9",
+      "phase": "Disassemble",
       "text": "Remove the barrel assembly",
       "detail": "Push in the spring detent, raise the barrel lock."
     },
     {
-      "id": "s8",
+      "id": "s10",
+      "phase": "Disassemble",
       "text": "Remove the trigger mechanism and grip",
       "detail": "Remove the flat leaf spring, push out the front pin, slide forward and out."
     },
     {
-      "id": "s9",
+      "id": "s11",
+      "phase": "Disassemble",
       "text": "Remove the forearm assembly",
       "detail": "Press the spring through the round opening, lift and slide the forearm off."
+    },
+    {
+      "id": "s12",
+      "phase": "Reassemble",
+      "text": "Reassemble all groups in reverse order (forearm through stock)",
+      "detail": "Forearm -> trigger -> barrel -> feed tray -> cover -> bolt & op rod -> buffer/spring -> stock."
+    },
+    {
+      "id": "s13",
+      "phase": "Check",
+      "text": "Function check: cock bolt rear, place on SAFE and pull trigger (bolt must NOT move)",
+      "detail": "Return cocking handle forward; red ring hidden on SAFE."
+    },
+    {
+      "id": "s14",
+      "phase": "Check",
+      "text": "Function check: place on FIRE, hold cocking handle, pull trigger and ease bolt forward",
+      "detail": "Red ring visible on FIRE; bolt moves forward smoothly under control."
     }
   ]
 }

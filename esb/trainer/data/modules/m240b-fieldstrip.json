@@ -1,5 +1,5 @@
 {
-  "notice": "Order follows FM 3-22.68 (Crew-Served Machine Guns), general disassembly. The 3D model is hand-built, so small details are simplified. Clear the weapon first and be sure the bolt is forward before disassembly.",
+  "notice": "Full operator flow from FM 3-22.68 (Chapter 3, M240B): Clear & 4-point safety check -> General disassembly -> Reassembly -> Function check. Procedural 3D model (ready for .glb drop-in).",
   "parts": {
     "part_receiver": {
       "name": "Receiver assembly",
@@ -11,7 +11,7 @@
     },
     "part_trigger": {
       "name": "Trigger housing assembly",
-      "desc": "Controls the firing of the machine gun. Includes the pistol grip, trigger guard and trigger. Held by a spring pin."
+      "desc": "Controls the firing of the machine gun. Includes the pistol grip, trigger guard, trigger and crossbolt safety. Held by a spring pin."
     },
     "part_stock": {
       "name": "Buttstock and buffer assembly",
@@ -34,17 +34,77 @@
       "desc": "Guides the cartridges into position to help chambering."
     }
   },
+  "clear": [
+    {
+      "id": "clr_01",
+      "part": "part_bolt",
+      "tag": "CLEAR",
+      "prompt": "Pull the cocking handle to the rear and lock the bolt.",
+      "detail": "With palm up, pull the cocking handle all the way rearward until the bolt locks to the rear, then push the cocking handle forward to the locked position.",
+      "check": "Bolt is locked to the rear and cocking handle is returned forward.",
+      "anim": {
+        "move": [-0.14, 0, 0],
+        "hold": true,
+        "durationMs": 420
+      },
+      "source": "FM 3-22.68, para 3-6 (clearing)"
+    },
+    {
+      "id": "clr_02",
+      "part": "part_trigger",
+      "tag": "SAFE",
+      "prompt": "Place the safety on SAFE ('S').",
+      "detail": "Push the crossbolt safety from left to right so the 'S' is visible and the red ring is hidden.",
+      "check": "Safety is in the SAFE ('S') position before opening the cover.",
+      "source": "FM 3-22.68, para 3-6 (clearing)"
+    },
+    {
+      "id": "clr_03",
+      "part": "part_cover",
+      "tag": "OPEN",
+      "prompt": "Raise the cover assembly.",
+      "detail": "Depress both cover latches at the rear of the cover and swing the cover all the way up.",
+      "check": "Cover is open and stays upright.",
+      "anim": {
+        "rotate": [0, 0, -68],
+        "hold": true,
+        "durationMs": 440
+      },
+      "source": "FM 3-22.68, para 3-6 (clearing)"
+    },
+    {
+      "id": "clr_04",
+      "part": "part_feedtray",
+      "tag": "4-POINT CHECK",
+      "prompt": "Perform the 4-point safety check (inspect feed tray & chamber).",
+      "detail": "Inspect (1) feed pawl assembly under cover, (2) feed tray (remove any ammo/links and raise feed tray), (3) chamber, and (4) space between bolt face and chamber. Lower the feed tray.",
+      "check": "No ammunition, links or brass in the feed tray, chamber or receiver.",
+      "anim": {
+        "rotate": [0, 0, -42],
+        "hold": false,
+        "pauseMs": 450,
+        "durationMs": 380
+      },
+      "source": "FM 3-22.68, para 3-6 (clearing)"
+    },
+    {
+      "id": "clr_05",
+      "part": "part_trigger",
+      "tag": "BOLT FORWARD",
+      "prompt": "Close cover, place on FIRE, hold cocking handle, pull trigger and ease bolt forward.",
+      "detail": "Close the cover, move safety to FIRE ('F'), pull and hold the cocking handle to the rear, pull the trigger, and ride the bolt forward gently. Confirm the bolt is forward before disassembly.",
+      "check": "Cover latched closed; bolt is fully forward under control.",
+      "resetParts": ["part_cover", "part_bolt"],
+      "source": "FM 3-22.68, para 3-6 & 3-7"
+    }
+  ],
   "disassembly": [
     {
       "id": "step_01",
       "part": "part_stock",
       "prompt": "Remove the buttstock and buffer assembly.",
       "detail": "Depress the back plate latch under the buttstock where it joins the receiver, then slide the buttstock straight up and off.",
-      "move": [
-        0,
-        0.24,
-        0
-      ],
+      "move": [0, 0.24, 0],
       "durationMs": 600,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -53,11 +113,7 @@
       "part": "part_spring",
       "prompt": "Remove the driving spring rod assembly.",
       "detail": "Push the rod assembly forward and up to free its retaining stud, then pull it rearward out of the receiver. Keep your face away: it is under tension.",
-      "move": [
-        -0.1,
-        0.2,
-        0
-      ],
+      "move": [-0.1, 0.2, 0],
       "durationMs": 600,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -66,11 +122,7 @@
       "part": "part_bolt",
       "prompt": "Remove the bolt and operating rod assembly.",
       "detail": "Pull the cocking handle to the rear, push the bolt face rearward until the assembly shows at the rear of the receiver, then pull it out. Return the cocking handle forward. (Pulling the trigger may be needed to release the bolt.)",
-      "move": [
-        -0.6,
-        0.06,
-        0
-      ],
+      "move": [-0.6, 0.06, 0],
       "durationMs": 700,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -79,11 +131,7 @@
       "part": "part_trigger",
       "prompt": "Remove the trigger housing assembly.",
       "detail": "Depress and remove the spring pin (pins go right to left), rotate the rear of the housing down, free its front notch from the receiver, and remove it.",
-      "move": [
-        -0.1,
-        -0.2,
-        0
-      ],
+      "move": [-0.1, -0.2, 0],
       "durationMs": 600,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -92,11 +140,7 @@
       "part": "part_cover",
       "prompt": "Remove the cover assembly.",
       "detail": "Close the cover, depress and remove its spring pin, then depress the cover latches and lift the cover up and off.",
-      "move": [
-        0,
-        0.2,
-        0
-      ],
+      "move": [0, 0.2, 0],
       "durationMs": 600,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -105,11 +149,7 @@
       "part": "part_feedtray",
       "prompt": "Remove the feed tray.",
       "detail": "Lift the feed tray out of the receiver.",
-      "move": [
-        0,
-        0.18,
-        0
-      ],
+      "move": [0, 0.18, 0],
       "durationMs": 500,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
@@ -118,13 +158,53 @@
       "part": "part_barrel",
       "prompt": "Remove the barrel assembly.",
       "detail": "With the carrying handle on the right side, depress and hold the barrel locking latch on the left of the receiver, rotate the handle upright (without pulling up on the barrel release), then push forward and lift the barrel off.",
-      "move": [
-        0.28,
-        0.14,
-        0
-      ],
+      "move": [0.28, 0.14, 0],
       "durationMs": 600,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
+    }
+  ],
+  "functionCheck": [
+    {
+      "id": "chk_01",
+      "part": "part_bolt",
+      "tag": "COCK",
+      "prompt": "Pull the cocking handle to the rear and return it forward.",
+      "detail": "With the cover closed and weapon on FIRE, pull the cocking handle rearward until the bolt locks, then return the handle forward.",
+      "check": "Bolt locks cleanly to the rear and stays there.",
+      "anim": {
+        "move": [-0.14, 0, 0],
+        "hold": true,
+        "durationMs": 420
+      },
+      "source": "FM 3-22.68, para 3-11 (function check)"
+    },
+    {
+      "id": "chk_02",
+      "part": "part_trigger",
+      "tag": "SAFE CHECK",
+      "prompt": "Place safety on SAFE ('S') and pull the trigger.",
+      "detail": "Push the crossbolt safety to SAFE ('S') and squeeze the trigger firmly.",
+      "check": "Weapon must NOT fire — bolt stays locked to the rear.",
+      "source": "FM 3-22.68, para 3-11 (function check)"
+    },
+    {
+      "id": "chk_03",
+      "part": "part_trigger",
+      "tag": "FIRE CHECK",
+      "prompt": "Place safety on FIRE ('F'), hold cocking handle, pull trigger and ease bolt forward.",
+      "detail": "Move safety to FIRE ('F'), hold the cocking handle to the rear, pull the trigger, and ride the bolt forward gently under control.",
+      "check": "Bolt releases smoothly and rides all the way forward.",
+      "resetParts": ["part_bolt"],
+      "source": "FM 3-22.68, para 3-11 (function check)"
+    },
+    {
+      "id": "chk_04",
+      "part": "part_cover",
+      "tag": "FINAL CHECK",
+      "prompt": "Verify cover latches, barrel lock and buttstock latch are secure.",
+      "detail": "Confirm cover latches engage, barrel locking latch holds the barrel tight, and buttstock back-plate latch is seated.",
+      "check": "All groups locked; weapon passes operator function check.",
+      "source": "FM 3-22.68, para 3-11 (function check)"
     }
   ]
 }
