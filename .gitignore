@@ -13,3 +13,7 @@ netplus/*.pdf
 # Manuais militares com distribuição restrita (TM/FM) - nunca publicar
 esb/TM *.pdf
 esb/*.pdf
+
+# Notas e docs internos em Markdown (mantém apenas o README.md raiz)
+*.md
+!/README.md
