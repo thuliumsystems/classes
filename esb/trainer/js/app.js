@@ -23,13 +23,14 @@ const controllers = {
 };
 
 const TYPE_LABEL = { quiz: "Quiz", sequence: "Sequence", viewer3d: "3D", reference: "Reference" };
-const CATEGORY_ORDER = ["weapons", "medical", "landnav", "comms", "other"];
+const CATEGORY_ORDER = ["weapons", "medical", "patrol", "landnav", "comms", "other"];
 const CATEGORY_LABEL = {
-  weapons: "Weapons",
+  weapons: "Weapons Lane",
   medical: "Medical Lane",
+  patrol: "Patrol Lane",
   landnav: "Land Navigation",
   comms: "Communications",
-  other: "Other tasks",
+  other: "Overview & Reference",
 };
 
 let catalog = null;

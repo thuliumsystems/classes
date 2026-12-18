@@ -3,20 +3,21 @@
     {
       "id": "m240b-fieldstrip",
       "category": "weapons",
-      "title": "M240B — Field Strip (3D)",
-      "summary": "Full 3D operator flow: Clear, disassemble, reassemble and function check (FM 3-22.68).",
+      "title": "W3 · M240B — Field Strip (3D)",
+      "summary": "Clear, disassemble (3m), reassemble & function check (3m) in 3D with slow-mo & X-Ray.",
       "type": "viewer3d",
       "dataFile": "data/modules/m240b-fieldstrip.json",
       "asset": "procedural:m240b",
-      "source": "Procedural model built for this trainer (no third-party asset). Sequence: FM 3-22.68 para 3-7.",
+      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68 para 3-6 to 3-11; time standards: TRADOC Pam 672-9 (W3).",
       "references": [
-        "FM 3-22.68, Crew-Served Machine Guns 5.56-mm and 7.62-mm, chapter 3 (M240B), general disassembly"
+        "FM 3-22.68, chapter 3 (M240B)",
+        "TRADOC Pamphlet 672-9 (W3 · 3m dis / 3m asm & check)"
       ]
     },
     {
       "id": "m240b-order",
       "category": "weapons",
-      "title": "M240B — Field Strip Order",
+      "title": "W3 · M240B — Full Sequence (2D)",
       "summary": "Tap Clear, field-strip, reassembly and function-check steps in order (2D).",
       "type": "sequence",
       "dataFile": "data/modules/m240b-order.json"
@@ -24,65 +25,150 @@
     {
       "id": "m249-fieldstrip",
       "category": "weapons",
-      "title": "M249 — Field Strip (3D)",
-      "summary": "Full 3D operator flow: Clear, disassemble, reassemble and function check (FM 3-22.68).",
+      "title": "W2 · M249 — Field Strip (3D)",
+      "summary": "Clear, disassemble (3m), reassemble & function check (3m) in 3D with slow-mo & X-Ray.",
       "type": "viewer3d",
       "dataFile": "data/modules/m249-fieldstrip.json",
       "asset": "procedural:m249",
-      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68, M249 general disassembly.",
+      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68 chapter 2; time standards: TRADOC Pam 672-9 (W2).",
       "references": [
-        "FM 3-22.68, Crew-Served Machine Guns 5.56-mm and 7.62-mm, chapter 2 (M249), general disassembly"
+        "FM 3-22.68, chapter 2 (M249)",
+        "TRADOC Pamphlet 672-9 (W2 · 3m dis / 3m asm & check)"
       ]
     },
     {
       "id": "m249-order",
       "category": "weapons",
-      "title": "M249 — Field Strip Order",
+      "title": "W2 · M249 — Full Sequence (2D)",
       "summary": "Tap Clear, field-strip, reassembly and function-check steps in order (2D).",
       "type": "sequence",
       "dataFile": "data/modules/m249-order.json"
     },
     {
+      "id": "m4-fieldstrip",
+      "category": "weapons",
+      "title": "W1 · M4 Carbine — Field Strip (3D)",
+      "summary": "Clear, disassemble (2:30), reassemble & functions check (2:30) in 3D with BCG/buffer X-Ray & slow-mo.",
+      "type": "viewer3d",
+      "dataFile": "data/modules/m4-fieldstrip.json",
+      "asset": "procedural:m4",
+      "source": "Procedural model built for this trainer. Sequence: TRADOC Pam 672-9 (W1) / TM 9-1005-319-23&P.",
+      "references": [
+        "TRADOC Pamphlet 672-9 (W1 · Final Event 2:30 / 2:30)",
+        "TM 9-1005-319-23&P"
+      ]
+    },
+    {
+      "id": "m4-order",
+      "category": "weapons",
+      "title": "W1 · M4 / M16A4 — Field Strip Order",
+      "summary": "Tap the field-strip steps in order (2D). Final Event: 2:30 dis / 2:30 asm.",
+      "type": "sequence",
+      "dataFile": "data/modules/m4-order.json",
+      "source": "TM 9-1005-319-23&P, paras 2-12 and 2-13; TRADOC Pam 672-9 (W1)"
+    },
+    {
       "id": "m320-order",
       "category": "weapons",
-      "title": "M320 — Maintain and DNS Removal",
-      "summary": "Clear, remove the DNS, inspect, reinstall and function-check, in the TM 3-22.31 order (2D).",
+      "title": "W1 · M320 — Maintain & DNS Removal",
+      "summary": "Clear, remove the DNS, inspect, reinstall and function-check (TM 3-22.31, 2D).",
       "type": "sequence",
       "dataFile": "data/modules/m320-order.json",
       "source": "TM 3-22.31 (Nov 2010, Change 1), Appendix C"
     },
     {
-      "id": "m4-order",
+      "id": "m17-fieldstrip",
       "category": "weapons",
-      "title": "M4 / M16A4 — Field Strip Order",
-      "summary": "Tap the field-strip steps in order (2D). No 3D yet.",
-      "type": "sequence",
-      "dataFile": "data/modules/m4-order.json",
-      "source": "TM 9-1005-319-23&P, paras 2-12 and 2-13; receiver steps flagged for verification"
+      "title": "W6 · M17 Pistol — Field Strip (3D)",
+      "summary": "Clear & disassemble (30s), assemble & functions check (45s) in 3D with slide X-Ray & slow-mo.",
+      "type": "viewer3d",
+      "dataFile": "data/modules/m17-fieldstrip.json",
+      "asset": "procedural:m17",
+      "source": "Procedural model built for this trainer. Sequence: TRADOC Pam 672-9 (W6) / esbguide.com.",
+      "references": [
+        "TRADOC Pamphlet 672-9 (W6 · 30s / 45s)",
+        "esbguide.com"
+      ]
     },
     {
       "id": "m17-fieldstrip-order",
       "category": "weapons",
-      "title": "M17 — Field Strip Order",
-      "summary": "Tap the disassembly steps in order (2D, no 3D).",
+      "title": "W6 · M17 — Field Strip Order",
+      "summary": "Tap the disassembly steps in order (2D, 30s / 45s standard).",
       "type": "sequence",
       "dataFile": "data/modules/m17-fieldstrip-order.json"
     },
     {
+      "id": "weapons-lane-quiz",
+      "category": "weapons",
+      "title": "Weapons Lane — Standards & NO-GO Quiz",
+      "summary": "10 questions across all 10 Weapons tasks (M4, M249, M240B, M2, MK19, M17, M67, Claymore, AT4, IED).",
+      "type": "quiz",
+      "dataFile": "data/modules/weapons-lane-quiz.json",
+      "references": [
+        "TRADOC Pamphlet 672-9 (Weapons Lane)",
+        "esbguide.com"
+      ]
+    },
+    {
       "id": "march-order",
       "category": "medical",
-      "title": "MARCH — Order",
-      "summary": "Put the TCCC MARCH priorities in the right order.",
+      "title": "MARCH — Priority Order",
+      "summary": "Put the TCCC MARCH priorities in the right order (2D).",
       "type": "sequence",
       "dataFile": "data/modules/march-order.json"
     },
     {
       "id": "march-quiz",
       "category": "medical",
-      "title": "MARCH — Quiz",
+      "title": "MARCH — TCCC Quiz",
       "summary": "8 questions on the TCCC MARCH protocol.",
       "type": "quiz",
       "dataFile": "data/modules/march-quiz.json"
+    },
+    {
+      "id": "medical-lane-quiz",
+      "category": "medical",
+      "title": "Medical Lane — M1–M10 Standards Quiz",
+      "summary": "10 questions on MEDEVAC 9-Line, Care Under Fire, Bleeding, Needle D, Head/Abdominal/Eye, Fracture & Heat.",
+      "type": "quiz",
+      "dataFile": "data/modules/medical-lane-quiz.json",
+      "references": [
+        "TRADOC Pamphlet 672-9 (Medical Lane M1–M10)",
+        "esbguide.com"
+      ]
+    },
+    {
+      "id": "cbrn-order",
+      "category": "patrol",
+      "title": "P5 & ESB5 · CBRN Mask, Decon & Markers",
+      "summary": "Tap the CBRN drill in order: 9-second mask limit, clear/seal, decon, markers & CBRN-1 (2D).",
+      "type": "sequence",
+      "dataFile": "data/modules/cbrn-order.json"
+    },
+    {
+      "id": "patrol-lane-quiz",
+      "category": "patrol",
+      "title": "Patrol Lane — P1–P7 & ESB3–ESB5 Quiz",
+      "summary": "10 questions on Direct Fire, Radio, DAGR, Camo, CBRN, Resection, SALUTE, Detainee & Levels of Force.",
+      "type": "quiz",
+      "dataFile": "data/modules/patrol-lane-quiz.json",
+      "references": [
+        "TRADOC Pamphlet 672-9 (Patrol Lane)",
+        "esbguide.com"
+      ]
+    },
+    {
+      "id": "esb-tasks-ref",
+      "category": "other",
+      "title": "ESB Master Reference — All 31 Tasks & Times",
+      "summary": "Complete task table for EPFA, Land Nav, Weapons, Medical, Patrol & 12-Mile Ruck (TRADOC Pam 672-9 / esbguide.com).",
+      "type": "reference",
+      "dataFile": "data/modules/esb-tasks-ref.json",
+      "references": [
+        "TRADOC Pamphlet 672-9",
+        "esbguide.com"
+      ]
     },
     {
       "id": "esb-slideshow",

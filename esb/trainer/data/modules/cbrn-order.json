@@ -1,0 +1,47 @@
+{
+  "notice": "CBRN immediate action, mask donning, decontamination, and contamination marking sequence (TRADOC Pamphlet 672-9, P5 & ESB5 / esbguide.com).",
+  "steps": [
+    {
+      "id": "c1",
+      "phase": "Alert",
+      "text": "Stop breathing, close eyes, and shout 'GAS! GAS! GAS!' (after masking if automatic alarm)",
+      "detail": "Immediately halt breathing and protect eyes/airway at the first sign of chemical/biological attack."
+    },
+    {
+      "id": "c2",
+      "phase": "9s Hard Limit",
+      "text": "Don the protective mask within 9 seconds",
+      "detail": "Exceeding 9 seconds to seat the mask on your face is an instant NO-GO."
+    },
+    {
+      "id": "c3",
+      "phase": "Clear & Seal",
+      "text": "Clear the mask, check the seal, and resume normal breathing",
+      "detail": "Block the outlet valve/exhale sharply to clear, cover inlets and inhale to verify airtight seal (1-minute standard)."
+    },
+    {
+      "id": "c4",
+      "phase": "MOPP",
+      "text": "Pull hood / assume required MOPP posture and give the vocal/visual alarm",
+      "detail": "Ensure no exposed skin remains and alert nearby Soldiers."
+    },
+    {
+      "id": "c5",
+      "phase": "Decon",
+      "text": "Perform immediate skin and personal equipment decontamination (5 min total)",
+      "detail": "Use decon kit (RSDL/M295) on exposed skin and individual gear without breaking mask seal."
+    },
+    {
+      "id": "c6",
+      "phase": "Mark (ESB5)",
+      "text": "Emplace triangular CBRN contamination markers pointing AWAY from the hazard",
+      "detail": "The warning face/text must point outward away from the contaminated area (15 min standard)."
+    },
+    {
+      "id": "c7",
+      "phase": "Report",
+      "text": "Transmit a complete CBRN-1 report to higher headquarters",
+      "detail": "Report agent type, location, time, and marker emplacement accurately."
+    }
+  ]
+}

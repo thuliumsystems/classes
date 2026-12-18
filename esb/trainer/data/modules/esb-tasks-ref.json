@@ -1,0 +1,145 @@
+{
+  "notice": "Paraphrased summary of the 31 ESB tasks, time standards, and critical GO/NO-GO points aligned with TRADOC Pamphlet 672-9 and esbguide.com. Verify exact local task order against your unit's current E3B/ESB Candidate Handbook.",
+  "sections": [
+    {
+      "title": "Gateway & Final Events",
+      "subtitle": "Pass/fail events required to enter lanes and earn the badge.",
+      "rows": [
+        {
+          "code": "EPFA",
+          "task": "Expert Physical Fitness Assessment",
+          "time": "Gateway (no retest)",
+          "notes": "Strict gateway event; failing any single component results in immediate elimination."
+        },
+        {
+          "code": "NAV",
+          "task": "Day & Night Land Navigation",
+          "time": "3 hr each (typical)",
+          "notes": "Find required minimum points (typically 3 of 5) using map, compass, and protractor (TC 3-25.26)."
+        },
+        {
+          "code": "RUCK",
+          "task": "12-Mile Foot March",
+          "time": "3 hr max (15 min/mi)",
+          "notes": "Minimum 35 lb dry ruck (excluding water/LBE/weapon). Strict pass/fail."
+        },
+        {
+          "code": "FINAL",
+          "task": "Final Event — M4/M16 Strip & Check",
+          "time": "2:30 dis / 2:30 asm",
+          "notes": "Performed immediately after the 12-mile march under fatigue: clear, disassemble, assemble, functions check."
+        }
+      ]
+    },
+    {
+      "title": "Weapons Lane (10 Tasks)",
+      "subtitle": "Clear, maintain, operate, and employ unit weapon systems.",
+      "rows": [
+        {
+          "code": "W1",
+          "task": "M4 / M16 Rifle (with M320 / M203)",
+          "time": "30s / 20s modules",
+          "notes": "Clear, disassemble, assemble, functions check rifle; load & clear grenade launcher. Immediate action: Tap-Pull-Reassess."
+        },
+        {
+          "code": "W2",
+          "task": "M249 SAW",
+          "time": "3m dis · 3m asm · 30s op",
+          "notes": "Clear, 5-point safety check, disassemble, assemble, functions check, load, correct malfunctions, unload."
+        },
+        {
+          "code": "W3",
+          "task": "M240B Machine Gun",
+          "time": "3m dis · 3m asm · 30s op",
+          "notes": "Clear, 4-point safety check, disassemble, assemble, functions check (safety must NOT engage when bolt is forward), operate."
+        },
+        {
+          "code": "W4",
+          "task": "M2 .50 Cal Machine Gun",
+          "time": "1 min standard",
+          "notes": "Load, correct malfunction, unload/clear. Verbalize 10-second hangfire wait."
+        },
+        {
+          "code": "W5",
+          "task": "MK19 Heavy Grenade Launcher",
+          "time": "1 min standard",
+          "notes": "Load, correct malfunction, unload and clear safely."
+        },
+        {
+          "code": "W6",
+          "task": "Pistol (M17 / M18 or M9)",
+          "time": "30s / 45s",
+          "notes": "Clear, disassemble, assemble, and functions check. On M9, do not let the hammer fall with full force."
+        },
+        {
+          "code": "W7",
+          "task": "Hand Grenades (M67)",
+          "time": "2:30 ID · 30s / 1m emp",
+          "notes": "Identify 6 grenade types with 100% accuracy; grip, prepare, and employ against open troops and urban targets."
+        },
+        {
+          "code": "W8",
+          "task": "M18A1 Claymore Mine",
+          "time": "10m setup · 5m recover",
+          "notes": "Verify 'FRONT TOWARD ENEMY'; perform two circuit tests with verbal confirmation; emplace and recover."
+        },
+        {
+          "code": "ESB1",
+          "task": "React to IED",
+          "time": "15 min max",
+          "notes": "Recognize, halt, warn, establish standoff, report (5 Cs / 9-line). Never touch or approach."
+        },
+        {
+          "code": "ESB2",
+          "task": "M136 AT4 Anti-Armor Launcher",
+          "time": "15s / 45s",
+          "notes": "Inspect, prepare, check backblast, employ. Maintain 30-second aim before declaring a misfire."
+        }
+      ]
+    },
+    {
+      "title": "Medical Lane (10 Tasks)",
+      "subtitle": "TCCC / Combat lifesaver tasks under strict timers.",
+      "rows": [
+        { "code": "M1", "task": "MEDEVAC 9-Line Request", "time": "3m + 25s + 1m", "notes": "Transmit accurate 9-line request within strict transmission window." },
+        { "code": "M2", "task": "Care Under Fire / Move Casualty", "time": "3m CUF + 9m TFC", "notes": "Return fire first, high-and-tight tourniquet over uniform, time-stamp, move casualty to cover." },
+        { "code": "M3", "task": "Restore Breathing / CPR", "time": "7 min", "notes": "Open airway, check breathing, perform rescue breathing / CPR to standard." },
+        { "code": "M4", "task": "Heat Injury", "time": "5m + 5m", "notes": "Identify heat exhaustion vs. heat stroke, cool rapidly, monitor and evacuate." },
+        { "code": "M5", "task": "Control Bleeding", "time": "5 min", "notes": "Tourniquet for extremity hemorrhage; hemostatic gauze with 3 min direct pressure for junctional wounds." },
+        { "code": "M6", "task": "Spinal Injury & Shock", "time": "1m + 7m", "notes": "Stabilize spine, prevent hypothermia, elevate legs (if appropriate), treat for shock." },
+        { "code": "M7", "task": "Occlusive Dressing / Needle D", "time": "10 min", "notes": "Vented or 3-sided chest seal; needle chest decompression at 2nd ICS, midclavicular line (or 4th/5th AAL per current TCCC)." },
+        { "code": "M8", "task": "Open Head Wound (CBRN)", "time": "5 min", "notes": "Dress open head wound gently without excessive pressure; maintain CBRN protection." },
+        { "code": "M9", "task": "Abdominal Wound & Eye Injuries", "time": "7 min", "notes": "Moist sterile dressing on evisceration (never push organs back in); rigid eye shield (never pressure on globe)." },
+        { "code": "M10", "task": "Fracture & Burn", "time": "5 min", "notes": "Splint fracture immobilizing joints above/below (check pulse before & after); dry sterile dressing on burns." }
+      ]
+    },
+    {
+      "title": "Patrol Lane (10 Tasks)",
+      "subtitle": "Movement, comms, GPS, camouflage, CBRN, map reading, and reporting.",
+      "rows": [
+        { "code": "P1", "task": "Move Under Direct Fire", "time": "5 min (100m)", "notes": "3–5 second rush (Up-Spring-Run-Down), high crawl, low crawl; keep muzzle control and occupy firing position." },
+        { "code": "P2", "task": "Tactical Handheld Radio (SINCGARS / PRC)", "time": "8 min", "notes": "Load/configure, enter net, use proper prowords and authentication, maintain radio discipline." },
+        { "code": "P3", "task": "DAGR / GPS Operation", "time": "15 min", "notes": "Set datum WGS-84, format MGRS, acquire at least 4 satellites, enter/track waypoints." },
+        { "code": "P4", "task": "Camouflage & Visual Signaling", "time": "10m + 10s/signal", "notes": "Dark paint on high points (shine), light paint on shadows/recesses; execute hand-and-arm signals accurately." },
+        { "code": "P5", "task": "CBRN Operations", "time": "9s mask · 1m seal · 5m decon", "notes": "Shout 'GAS! GAS! GAS!', stop breathing, close eyes, don mask within 9 sec (hard NO-GO), clear/seal, MOPP, decon." },
+        { "code": "P6", "task": "Map Reading & Resection", "time": "5m + 5m + 10m", "notes": "Identify terrain features, convert Grid-Magnetic angle, plot back-azimuths from 2+ known points to 8-digit grid." },
+        { "code": "P7", "task": "SALUTE / SPOT Report", "time": "5m obs + 10m report", "notes": "Include all 6 elements: Size, Activity, Location, Unit, Time (Zulu), Equipment." },
+        { "code": "ESB3", "task": "Search a Detainee", "time": "5 min", "notes": "Systematic top-to-bottom search with security; humane treatment mandatory (unnecessary force = instant NO-GO)." },
+        { "code": "ESB4", "task": "Progressive Levels of Force", "time": "8 min", "notes": "Escalate and de-escalate properly: Presence -> Soft Control -> Hard Control -> Lethal Force." },
+        { "code": "ESB5", "task": "Mark CBRN-Contaminated Areas", "time": "15 min", "notes": "Emplace triangular CBRN markers pointing AWAY from contamination; submit CBRN-1 report." }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Open esbguide.com",
+      "href": "https://esbguide.com",
+      "note": "External interactive ESB study reference (TRADOC Pamphlet 672-9)."
+    },
+    {
+      "label": "ESB 2026 Slideshow",
+      "href": "../index.html",
+      "note": "Original 16-slide overview of every ESB phase."
+    }
+  ]
+}

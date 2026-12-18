@@ -10,8 +10,8 @@
     {
       "id": "s2",
       "phase": "Clear",
-      "text": "Raise the feed cover and perform the 4-point safety check",
-      "detail": "Inspect feed pawl assembly, feed tray (lift tray), chamber, and space between bolt face and chamber."
+      "text": "Raise the feed cover and perform the 5-point safety check",
+      "detail": "Inspect feed pawl assembly, feed tray (lift tray), chamber, space between bolt face and chamber, and magazine well."
     },
     {
       "id": "s3",

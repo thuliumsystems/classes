@@ -1,0 +1,135 @@
+{
+  "notice": "10 high-yield Weapons Lane questions covering time standards, safety checks, and instant NO-GO traps (TRADOC Pamphlet 672-9 / esbguide.com).",
+  "questions": [
+    {
+      "domain": "W1 · M4 / M16",
+      "q": "What is the standard immediate action drill for an M4/M16 malfunction?",
+      "opts": [
+        "Pull-Observe-Release-Tap-Shoot",
+        "Tap-Pull-Reassess (SPORTS / Tap-Rack-Bang)",
+        "Unload-Clear-Disassemble",
+        "Wait 10 seconds then pull the charging handle"
+      ],
+      "ans": 1,
+      "exp": "Immediate action on the M4/M16 is Tap (seat magazine), Pull (charging handle to eject/chamber), and Reassess/Engage.",
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "domain": "W2 · M249 SAW",
+      "q": "What are the ESB time standards to disassemble and assemble/function-check the M249 SAW?",
+      "opts": [
+        "1 min disassemble / 1 min assemble",
+        "2 min disassemble / 2 min assemble",
+        "3 min disassemble / 3 min assemble & functions check",
+        "5 min total combined"
+      ],
+      "ans": 2,
+      "exp": "Both the M249 (W2) and M240B (W3) give 3 minutes to disassemble and 3 minutes to assemble and perform the functions check (plus 30 seconds for operate/load/clear).",
+      "source": "TRADOC Pam 672-9 (W2)"
+    },
+    {
+      "domain": "W3 · M240B",
+      "q": "During the M240B clearing procedure, what safety check is required after raising the feed cover?",
+      "opts": [
+        "2-point check (chamber and barrel)",
+        "4-point safety check (feed pawl, feed tray, chamber, space between bolt face and chamber)",
+        "6-point check including gas regulator",
+        "Visual check of the muzzle only"
+      ],
+      "ans": 1,
+      "exp": "The M240B requires a 4-point safety check (feed pawl assembly, feed tray, chamber, and space between bolt face and chamber) before riding the bolt forward.",
+      "source": "TRADOC Pam 672-9 (W3)"
+    },
+    {
+      "domain": "W4 · M2 .50 Cal",
+      "q": "When correcting a malfunction on the M2 .50 Cal machine gun, how long must you wait and verbalize for a potential hangfire?",
+      "opts": [
+        "5 seconds",
+        "10 seconds",
+        "30 seconds",
+        "1 minute"
+      ],
+      "ans": 1,
+      "exp": "On the M2 .50 Cal (1-minute standard), you must verbalize a 10-second hangfire wait while keeping the weapon pointed downrange.",
+      "source": "TRADOC Pam 672-9 (W4)"
+    },
+    {
+      "domain": "W6 · Pistol",
+      "q": "On the M9 pistol functions check (W6), which mistake causes an avoidable safety/mechanical fault?",
+      "opts": [
+        "Checking the chamber visually and physically",
+        "Letting the hammer fall with full force instead of easing it forward",
+        "Removing the magazine before locking the slide",
+        "Releasing the slide stop"
+      ],
+      "ans": 1,
+      "exp": "Do not let the M9 hammer fall with full force when decocking/checking; control it per the standard.",
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "domain": "W7 · Hand Grenades",
+      "q": "What accuracy is required when identifying the 6 hand grenade types in W7?",
+      "opts": [
+        "At least 4 of 6",
+        "At least 5 of 6",
+        "100% (all 6 of 6)",
+        "Identification is optional if employment passes"
+      ],
+      "ans": 2,
+      "exp": "W7 requires 100% accuracy identifying all 6 hand grenade types within the 2:30 identification/handling standard.",
+      "source": "TRADOC Pam 672-9 (W7)"
+    },
+    {
+      "domain": "W8 · M18A1 Claymore",
+      "q": "Which critical checks are required when emplacing an M18A1 Claymore mine?",
+      "opts": [
+        "One circuit test and bury the mine completely",
+        "Verify 'FRONT TOWARD ENEMY' and perform two circuit tests with verbal confirmation",
+        "Test the blasting cap inside the firing position without a sandbag",
+        "Aim only by sight without circuit testing"
+      ],
+      "ans": 1,
+      "exp": "You must confirm 'FRONT TOWARD ENEMY' faces the target area and complete two circuit tests with verbal confirmation (10 min setup / 5 min recovery).",
+      "source": "TRADOC Pam 672-9 (W8)"
+    },
+    {
+      "domain": "ESB1 · React to IED",
+      "q": "What is the absolute rule when reacting to a suspected IED (ESB1, 15 min max)?",
+      "opts": [
+        "Move closer to photograph the wiring for EOD",
+        "Never touch or approach; halt, warn, establish standoff, and report",
+        "Attempt to disarm the initiator if no EOD is nearby",
+        "Place a marker directly on top of the device"
+      ],
+      "ans": 1,
+      "exp": "Recognize, halt, give warnings, establish standoff, and report. Touching or approaching the suspected IED is an instant NO-GO.",
+      "source": "TRADOC Pam 672-9 (ESB1)"
+    },
+    {
+      "domain": "ESB2 · M136 AT4",
+      "q": "If the M136 AT4 fails to fire when you press the firing button, how long must you keep the launcher aimed at the target before declaring a misfire?",
+      "opts": [
+        "5 seconds",
+        "10 seconds",
+        "30 seconds",
+        "2 minutes"
+      ],
+      "ans": 2,
+      "exp": "Maintain aim on the target for a full 30 seconds before declaring a misfire on the M136 AT4.",
+      "source": "TRADOC Pam 672-9 (ESB2)"
+    },
+    {
+      "domain": "Final Event · M4",
+      "q": "Immediately after finishing the 12-mile foot march (3-hour max, 35 lb dry ruck), what is the Final Event?",
+      "opts": [
+        "CBRN mask drill in 9 seconds",
+        "Clear, disassemble, assemble, and functions-check an M4/M16 (2:30 dis / 2:30 asm)",
+        "MEDEVAC 9-line transmission",
+        "Daytime resection on a topographic map"
+      ],
+      "ans": 1,
+      "exp": "Candidates immediately execute M4/M16 disassembly (2:30) and assembly + functions check (2:30) under fatigue right after the 12-mile march.",
+      "source": "TRADOC Pam 672-9 (Final Event)"
+    }
+  ]
+}

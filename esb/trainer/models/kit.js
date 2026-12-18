@@ -163,6 +163,20 @@ export function kit(A) {
       clearcoatRoughness: 0.75,
       envMapIntensity: 0.75,
     }),
+    // Coyote Tan / FDE polymer (M17 grip module)
+    tanPoly: new THREE.MeshPhysicalMaterial({
+      color: 0x8f7651,
+      roughness: 0.78,
+      metalness: 0.03,
+      roughnessMap: polyTex,
+      bumpMap: polyTex,
+      bumpScale: 0.0016,
+      clearcoat: 0.05,
+      clearcoatRoughness: 0.78,
+      envMapIntensity: 0.75,
+    }),
+    // Coyote Tan PVD coated slide metal (M17 slide)
+    tanMetal: metal(0x9b8259, 0.42, 0.76, { tex: brushedTex, bump: 0.0009, coat: 0.22, coatRough: 0.45 }),
     // Ribbed recoil pad / bipod feet rubber
     rubber: new THREE.MeshStandardMaterial({
       color: 0x151617,

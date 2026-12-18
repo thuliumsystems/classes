@@ -1,0 +1,160 @@
+{
+  "notice": "Full W6 M17/M18 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com (Part 1: 30s Clear & Disassemble · Part 2: 45s Assemble & Functions Check). Uses X-Ray cutaway to show recoil spring and barrel inside the slide.",
+  "parts": {
+    "part_frame": {
+      "name": "Grip module & FCU",
+      "desc": "Coyote tan polymer grip module housing the stainless Fire Control Unit, trigger, manual thumb safety, slide stop, and takedown lever."
+    },
+    "part_mag": {
+      "name": "17-round magazine",
+      "desc": "9mm steel box magazine with coyote tan basepad. Always remove first when clearing."
+    },
+    "part_slide": {
+      "name": "Slide assembly",
+      "desc": "Coyote tan PVD-coated slide with front/rear serrations, optics plate, and night sights."
+    },
+    "part_barrel": {
+      "name": "Barrel (4.7-inch)",
+      "desc": "9mm chambered barrel with locking lug. Seats inside the slide."
+    },
+    "part_recoil": {
+      "name": "Recoil spring & guide rod",
+      "desc": "Captive recoil spring assembly under tension beneath the barrel."
+    }
+  },
+  "clear": [
+    {
+      "id": "clr_01",
+      "part": "part_frame",
+      "tag": "SAFE",
+      "prompt": "Point in a safe direction and place manual safety on SAFE.",
+      "detail": "Keep muzzle pointed downrange and finger off the trigger throughout the entire station.",
+      "check": "Muzzle safe; manual thumb safety on SAFE.",
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "clr_02",
+      "part": "part_mag",
+      "tag": "UNLOAD",
+      "prompt": "Depress magazine release and remove the magazine.",
+      "detail": "Press the magazine catch button and pull the magazine cleanly out of the grip module.",
+      "check": "Magazine removed.",
+      "anim": {
+        "move": [-0.015, -0.07, 0],
+        "hold": true,
+        "durationMs": 320
+      },
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "clr_03",
+      "part": "part_slide",
+      "tag": "LOCK & CHECK",
+      "prompt": "Lock slide to the rear and inspect chamber, mag well, and bolt face.",
+      "detail": "Retract the slide fully, engage the slide catch lever, and visually + physically confirm no ammunition is present.",
+      "check": "Chamber, magazine well, and breech face are completely clear.",
+      "anim": {
+        "move": [-0.048, 0, 0],
+        "hold": true,
+        "durationMs": 360
+      },
+      "source": "TRADOC Pam 672-9 (W6)"
+    }
+  ],
+  "disassembly": [
+    {
+      "id": "step_01",
+      "part": "part_mag",
+      "prompt": "Remove the magazine.",
+      "detail": "Ensure the magazine is clear of the grip module and placed on its nomenclature label.",
+      "move": [-0.025, -0.11, 0],
+      "durationMs": 450,
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "step_02",
+      "part": "part_recoil",
+      "prompt": "Remove the recoil spring and guide rod assembly.",
+      "detail": "Compress the recoil spring slightly forward to clear the barrel lug, then lift it down and out from under the barrel (under tension).",
+      "move": [0.06, -0.055, 0],
+      "path": [[0.03, -0.015, 0], [0.075, -0.06, 0]],
+      "xray": ["part_slide"],
+      "durationMs": 850,
+      "holdMs": 450,
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "step_03",
+      "part": "part_barrel",
+      "prompt": "Remove the barrel from the slide.",
+      "detail": "Push the barrel slightly forward, lift the rear locking lug, and pull the barrel rearward and out of the slide.",
+      "move": [-0.06, -0.055, 0],
+      "path": [[0.018, -0.01, 0], [-0.065, -0.055, 0]],
+      "xray": ["part_slide"],
+      "durationMs": 850,
+      "holdMs": 450,
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "step_04",
+      "part": "part_slide",
+      "prompt": "Rotate takedown lever 90° downward and remove the slide assembly.",
+      "detail": "With the takedown lever rotated 90° down, ease the slide straight forward off the grip module rails.",
+      "move": [0.16, 0.03, 0],
+      "path": [[0.14, 0, 0], [0.17, 0.035, 0]],
+      "durationMs": 800,
+      "holdMs": 420,
+      "source": "TRADOC Pam 672-9 (W6)"
+    }
+  ],
+  "functionCheck": [
+    {
+      "id": "chk_01",
+      "part": "part_slide",
+      "tag": "LOCK-BACK",
+      "prompt": "Insert empty magazine, retract and release slide (must lock rear).",
+      "detail": "Confirm the magazine seats securely and the slide locks to the rear when retracted with an empty magazine.",
+      "check": "Slide locks cleanly to the rear.",
+      "anim": {
+        "move": [-0.048, 0, 0],
+        "hold": true,
+        "durationMs": 360
+      },
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "chk_02",
+      "part": "part_mag",
+      "tag": "DROP MAG",
+      "prompt": "Drop empty magazine and release slide forward.",
+      "detail": "Press magazine release so the magazine drops free, then depress slide stop to send the slide forward.",
+      "check": "Magazine drops free and slide returns fully into battery.",
+      "resetParts": ["part_slide"],
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "chk_03",
+      "part": "part_slide",
+      "tag": "TRIGGER RESET",
+      "prompt": "Place on FIRE, squeeze & hold trigger, rack slide, release for light click, squeeze for loud click.",
+      "detail": "Hold trigger rearward while cycling slide; release trigger slowly for a light audible reset click, then press again for a loud striker click.",
+      "check": "Light reset click on release + loud click on second trigger press.",
+      "anim": {
+        "move": [-0.048, 0, 0],
+        "hold": false,
+        "pauseMs": 260,
+        "durationMs": 340
+      },
+      "source": "TRADOC Pam 672-9 (W6)"
+    },
+    {
+      "id": "chk_04",
+      "part": "part_frame",
+      "tag": "FINAL SAFE",
+      "prompt": "Place manual safety on SAFE and return pistol to the surface.",
+      "detail": "Verify safety is engaged and stand to stop the 45-second Part 2 timer.",
+      "check": "M17 passes operator functions check.",
+      "source": "TRADOC Pam 672-9 (W6)"
+    }
+  ]
+}

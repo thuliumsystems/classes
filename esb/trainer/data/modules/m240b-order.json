@@ -75,8 +75,8 @@
     {
       "id": "s13",
       "phase": "Check",
-      "text": "Function check: place on FIRE, hold cocking handle, pull trigger and ease bolt forward",
-      "detail": "Bolt rides forward smoothly under control; verify latches are secure."
+      "text": "Function check: place on FIRE, hold cocking handle, pull trigger, ease bolt forward, and confirm safety will NOT engage on SAFE",
+      "detail": "Bolt rides forward smoothly under control; with bolt forward, safety must not engage on SAFE."
     }
   ]
 }

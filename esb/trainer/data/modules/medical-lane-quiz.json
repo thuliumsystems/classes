@@ -1,0 +1,135 @@
+{
+  "notice": "10 Medical Lane questions covering tasks M1 through M10, time limits, and critical GO/NO-GO steps (TRADOC Pamphlet 672-9 / esbguide.com).",
+  "questions": [
+    {
+      "domain": "M1 · MEDEVAC",
+      "q": "What is the primary time standard to prepare and transmit the MEDEVAC 9-Line request (M1)?",
+      "opts": [
+        "3 minutes (+ 25s / 1m follow-up windows)",
+        "10 minutes",
+        "15 minutes",
+        "No time limit"
+      ],
+      "ans": 0,
+      "exp": "M1 requires compiling and transmitting the 9-Line MEDEVAC request within the strict 3-minute (+ 25s / 1m) standard.",
+      "source": "TRADOC Pam 672-9 (M1)"
+    },
+    {
+      "domain": "M2 · Care Under Fire",
+      "q": "In Care Under Fire (M2, 3 min CUF + 9 min TFC), what is your FIRST priority before treating the casualty?",
+      "opts": [
+        "Start CPR immediately",
+        "Return fire / gain fire superiority and direct the casualty to cover if able",
+        "Remove the casualty's body armor to inspect for wounds",
+        "Apply a chest seal in the open"
+      ],
+      "ans": 1,
+      "exp": "The best medicine on the battlefield is fire superiority. Return fire first, apply a high-and-tight tourniquet over the uniform for life-threatening extremity bleeding, time-stamp it, and move the casualty to cover.",
+      "source": "TRADOC Pam 672-9 (M2)"
+    },
+    {
+      "domain": "M5 · Control Bleeding",
+      "q": "For a junctional wound (groin/axilla/neck) where a tourniquet cannot be placed, how long must you hold direct pressure after packing with hemostatic gauze?",
+      "opts": [
+        "30 seconds",
+        "1 minute",
+        "3 minutes",
+        "10 minutes"
+      ],
+      "ans": 2,
+      "exp": "Pack the junctional wound tightly with hemostatic gauze and maintain firm direct pressure for a full 3 minutes (M5, 5-minute task).",
+      "source": "TRADOC Pam 672-9 (M5)"
+    },
+    {
+      "domain": "M7 · Chest Wound & Needle D",
+      "q": "In M7 (10 min), where is the classic anatomical landmark for needle chest decompression (NCD)?",
+      "opts": [
+        "1st intercostal space, mid-sternum",
+        "2nd intercostal space, midclavicular line (superior border of the 3rd rib)",
+        "7th intercostal space, posterior back",
+        "Directly over the nipple line"
+      ],
+      "ans": 1,
+      "exp": "Insert the decompression needle at the 2nd intercostal space, midclavicular line (just above the 3rd rib to avoid the neurovascular bundle; 4th/5th ICS AAL is also an alternate site in current TCCC).",
+      "source": "TRADOC Pam 672-9 (M7)"
+    },
+    {
+      "domain": "M7 · Open Chest Wound",
+      "q": "What type of dressing is applied to an open (sucking) chest wound?",
+      "opts": [
+        "Dry gauze roll wrapped loosely",
+        "Vented chest seal (or 3-sided occlusive dressing)",
+        "Tourniquet around the ribcage",
+        "Moist abdominal dressing"
+      ],
+      "ans": 1,
+      "exp": "Apply a vented chest seal (or tape an occlusive dressing on 3 sides) over the entry and exit wounds to prevent tension pneumothorax.",
+      "source": "TRADOC Pam 672-9 (M7)"
+    },
+    {
+      "domain": "M9 · Abdominal & Eye",
+      "q": "How do you treat an abdominal evisceration (protruding organs) in M9 (7 min)?",
+      "opts": [
+        "Gently push the organs back inside the abdomen",
+        "Leave them exposed to air",
+        "Cover with a moist sterile dressing without pushing organs back in",
+        "Apply tight direct pressure with hemostatic gauze"
+      ],
+      "ans": 2,
+      "exp": "Never push protruding organs back into the abdominal cavity; cover them with a moist, sterile dressing.",
+      "source": "TRADOC Pam 672-9 (M9)"
+    },
+    {
+      "domain": "M9 · Eye Injury",
+      "q": "When treating a penetrating eye injury, which action is an immediate hazard to avoid?",
+      "opts": [
+        "Placing a rigid eye shield over the injured eye",
+        "Applying pressure directly on the eyeball or removing an impaled object",
+        "Keeping the casualty calm and evacuating",
+        "Using a fox shield taped to the brow and cheek"
+      ],
+      "ans": 1,
+      "exp": "Never put pressure on the globe and never remove an impaled object; protect the eye with a rigid eye shield.",
+      "source": "TRADOC Pam 672-9 (M9)"
+    },
+    {
+      "domain": "M10 · Fracture & Burn",
+      "q": "When splinting a suspected extremity fracture (M10, 5 min), what must you check before and after applying the splint?",
+      "opts": [
+        "Blood pressure only",
+        "Distal pulse / circulation (PMS) below the fracture",
+        "Body temperature",
+        "Pupil dilation"
+      ],
+      "ans": 1,
+      "exp": "Immobilize the joints above and below the fracture and check distal pulse/circulation before and after splinting so the splint does not cut off blood flow.",
+      "source": "TRADOC Pam 672-9 (M10)"
+    },
+    {
+      "domain": "M4 · Heat Injury",
+      "q": "What is the key sign that distinguishes life-threatening heat stroke from heat exhaustion?",
+      "opts": [
+        "Mild thirst",
+        "Altered mental status / confusion / collapse (medical emergency)",
+        "Sweating during exercise",
+        "Muscle cramps in the calves"
+      ],
+      "ans": 1,
+      "exp": "Heat stroke is a medical emergency marked by altered mental status/confusion; begin aggressive cooling immediately and evacuate.",
+      "source": "TRADOC Pam 672-9 (M4)"
+    },
+    {
+      "domain": "M8 · Head Wound (CBRN)",
+      "q": "What is the time standard for treating an open head wound in a CBRN environment (M8)?",
+      "opts": [
+        "2 minutes",
+        "5 minutes",
+        "10 minutes",
+        "15 minutes"
+      ],
+      "ans": 1,
+      "exp": "M8 has a 5-minute time standard: dress the open head wound gently without excessive pressure while maintaining CBRN protection.",
+      "source": "TRADOC Pam 672-9 (M8)"
+    }
+  ]
+}

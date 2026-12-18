@@ -79,17 +79,17 @@
     {
       "id": "clr_04",
       "part": "part_feedtray",
-      "tag": "4-POINT CHECK",
-      "prompt": "Perform the 4-point safety check (feed tray, chamber & bolt face).",
-      "detail": "Inspect (1) feed pawl assembly, (2) feed tray (remove any ammo/links and raise tray), (3) chamber, and (4) space between bolt face and chamber. Lower the feed tray.",
-      "check": "No ammunition, links or brass present in the feedway or chamber.",
+      "tag": "5-POINT CHECK",
+      "prompt": "Perform the 5-point safety check (feed pawl, feed tray, chamber, bolt face & mag well).",
+      "detail": "Inspect (1) feed pawl assembly, (2) feed tray (remove any ammo/links and raise tray), (3) chamber, (4) space between bolt face and chamber, and (5) magazine well. Lower the feed tray.",
+      "check": "No ammunition, links, magazine or brass in feedway, chamber, or mag well.",
       "anim": {
         "rotate": [0, 0, -42],
         "hold": false,
         "pauseMs": 450,
         "durationMs": 380
       },
-      "source": "FM 3-22.68, para 2-5 (clearing)"
+      "source": "TRADOC Pam 672-9 (W2) / FM 3-22.68, para 2-5"
     },
     {
       "id": "clr_05",
@@ -116,18 +116,24 @@
       "id": "step_02",
       "part": "part_buffer",
       "prompt": "Remove the buffer, driving spring and guide rod.",
-      "detail": "Press the rear of the buffer, pull up and out on the yoke, then pull the guide rod and driving spring out of the rear. Keep your hand clear: it is under tension.",
-      "move": [-0.1, 0.22, 0],
-      "durationMs": 600,
+      "detail": "Press the rear of the buffer, pull up and out on the yoke, then pull the guide rod and driving spring straight out of the rear. Keep your hand clear: it is under tension.",
+      "move": [-0.48, 0.12, 0],
+      "path": [[-0.36, 0.01, 0], [-0.5, 0.12, 0]],
+      "xray": ["part_receiver", "part_cover", "part_feedtray"],
+      "durationMs": 850,
+      "holdMs": 400,
       "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
     },
     {
       "id": "step_03",
       "part": "part_bolt",
       "prompt": "Remove the bolt and operating rod assembly.",
-      "detail": "Open the cover, push the bolt face rearward until the assembly clears the rear of the receiver, then pull it out as a unit.",
-      "move": [-0.6, 0.06, 0],
-      "durationMs": 700,
+      "detail": "Open the cover, push the bolt face rearward until the assembly clears the rear of the receiver, then pull it straight out as a unit.",
+      "move": [-0.84, 0.08, 0],
+      "path": [[-0.28, 0, 0], [-0.82, 0, 0], [-0.86, 0.08, 0]],
+      "xray": ["part_receiver", "part_cover", "part_feedtray"],
+      "durationMs": 1400,
+      "holdMs": 750,
       "source": "FM 3-22.68, para 2-6 (M249 general disassembly)"
     },
     {

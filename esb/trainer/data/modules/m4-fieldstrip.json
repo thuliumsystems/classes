@@ -1,0 +1,235 @@
+{
+  "notice": "Full W1 M4/M16 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com (Final Event: 2:30 disassemble / 2:30 assemble & functions check). Uses X-Ray cutaway for internal BCG and buffer steps.",
+  "parts": {
+    "part_lower": {
+      "name": "Lower receiver & stock",
+      "desc": "Houses the trigger group, safety selector (SAFE/SEMI/BURST), magazine catch, bolt catch, buffer retainer, and receiver extension."
+    },
+    "part_mag": {
+      "name": "30-round magazine",
+      "desc": "STANAG 5.56mm box magazine. Always remove first when clearing the rifle."
+    },
+    "part_upper": {
+      "name": "Upper receiver & barrel",
+      "desc": "Flat-top upper receiver with Picatinny rail, quad-rail handguard, 14.5-inch barrel, A-frame front sight, and birdcage flash hider."
+    },
+    "part_ch": {
+      "name": "Charging handle",
+      "desc": "T-handle used to retract the bolt carrier group. Rides in keyways inside the upper receiver."
+    },
+    "part_carrier": {
+      "name": "Bolt carrier",
+      "desc": "Carries the bolt, cam pin, and firing pin. Receives gas through the carrier key to cycle the action."
+    },
+    "part_bolt": {
+      "name": "Bolt assembly",
+      "desc": "Multi-lug rotating bolt with extractor and gas rings. Locks into the barrel extension."
+    },
+    "part_campin": {
+      "name": "Bolt cam pin",
+      "desc": "Connects the bolt to the carrier and controls bolt rotation. MUST be reinstalled before firing."
+    },
+    "part_firingpin": {
+      "name": "Firing pin & retaining pin",
+      "desc": "Strikes the cartridge primer; held inside the carrier by the cotter-style firing pin retaining pin."
+    },
+    "part_buffer": {
+      "name": "Buffer & action spring",
+      "desc": "Absorbs recoil and returns the BCG forward. Held in the buffer tube by the spring-loaded buffer retainer."
+    }
+  },
+  "clear": [
+    {
+      "id": "clr_01",
+      "part": "part_lower",
+      "tag": "SAFE",
+      "prompt": "Point in a safe direction and place selector lever on SAFE.",
+      "detail": "If the hammer is forward and selector will not move to SAFE, cock the rifle first, then place on SAFE.",
+      "check": "Muzzle pointed safely; selector on SAFE.",
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "clr_02",
+      "part": "part_mag",
+      "tag": "UNLOAD",
+      "prompt": "Press the magazine catch and remove the magazine.",
+      "detail": "Depress the magazine release on the right side of the lower receiver and pull the magazine free.",
+      "check": "Magazine removed from the magwell.",
+      "anim": {
+        "move": [0, -0.1, 0],
+        "hold": true,
+        "durationMs": 360
+      },
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "clr_03",
+      "part": "part_ch",
+      "tag": "LOCK BOLT",
+      "prompt": "Pull charging handle rearward, lock bolt open, and inspect chamber.",
+      "detail": "Pull charging handle fully to the rear, press the bottom of the bolt catch to lock the bolt open, return charging handle forward, and visually/physically inspect chamber and receiver.",
+      "check": "Chamber and receiver are completely free of ammunition.",
+      "xray": ["part_upper"],
+      "anim": {
+        "move": [-0.09, 0, 0],
+        "hold": false,
+        "pauseMs": 420,
+        "durationMs": 380
+      },
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "clr_04",
+      "part": "part_lower",
+      "tag": "BOLT FORWARD",
+      "prompt": "Release bolt forward, place on SEMI, squeeze trigger, and return to SAFE.",
+      "detail": "Press the upper bolt catch to send the bolt forward, switch to SEMI, squeeze trigger to drop hammer, then place back on SAFE.",
+      "check": "Weapon is clear with bolt forward and selector on SAFE.",
+      "resetParts": ["part_mag"],
+      "source": "TRADOC Pam 672-9 (W1)"
+    }
+  ],
+  "disassembly": [
+    {
+      "id": "step_01",
+      "part": "part_mag",
+      "prompt": "Remove the magazine.",
+      "detail": "Press the magazine catch button and pull the 30-round magazine straight down.",
+      "move": [0, -0.18, 0],
+      "durationMs": 500,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_02",
+      "part": "part_ch",
+      "prompt": "Remove the charging handle.",
+      "detail": "With receivers separated/open, pull the charging handle rearward and drop it down out of the upper receiver keyways.",
+      "move": [-0.24, -0.04, 0],
+      "path": [[-0.22, 0, 0], [-0.24, -0.05, 0]],
+      "xray": ["part_upper"],
+      "durationMs": 850,
+      "holdMs": 420,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_03",
+      "part": "part_firingpin",
+      "prompt": "Remove the firing pin retaining pin and firing pin.",
+      "detail": "Pull the retaining pin out from the left side (do not spread its legs), then tilt the carrier and let the firing pin drop out the rear.",
+      "move": [-0.28, 0.04, 0],
+      "path": [[-0.24, 0, 0], [-0.28, 0.05, 0]],
+      "xray": ["part_upper", "part_carrier"],
+      "durationMs": 950,
+      "holdMs": 500,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_04",
+      "part": "part_campin",
+      "prompt": "Remove the bolt cam pin.",
+      "detail": "Rotate the bolt cam pin a quarter turn (90°) and lift it straight up out of the bolt and carrier.",
+      "move": [0, 0.14, 0],
+      "rotate": [0, 90, 0],
+      "xray": ["part_upper", "part_carrier"],
+      "durationMs": 800,
+      "holdMs": 500,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_05",
+      "part": "part_bolt",
+      "prompt": "Remove the bolt assembly from the carrier.",
+      "detail": "Pull the bolt assembly straight forward out of the front of the bolt carrier.",
+      "move": [0.16, 0.08, 0],
+      "path": [[0.14, 0, 0], [0.16, 0.09, 0]],
+      "xray": ["part_upper", "part_carrier"],
+      "durationMs": 900,
+      "holdMs": 480,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_06",
+      "part": "part_carrier",
+      "prompt": "Remove the bolt carrier.",
+      "detail": "Slide the bolt carrier straight rearward out of the upper receiver.",
+      "move": [-0.32, 0.08, 0],
+      "path": [[-0.26, 0, 0], [-0.32, 0.09, 0]],
+      "xray": ["part_upper"],
+      "durationMs": 950,
+      "holdMs": 500,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_07",
+      "part": "part_buffer",
+      "prompt": "Remove the buffer and action spring.",
+      "detail": "Depress the buffer retainer down and ease the buffer and action spring straight forward out of the receiver extension tube.",
+      "move": [0.28, 0.06, 0],
+      "path": [[0.24, 0, 0], [0.28, 0.08, 0]],
+      "xray": ["part_lower", "part_upper"],
+      "durationMs": 1000,
+      "holdMs": 500,
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "step_08",
+      "part": "part_upper",
+      "prompt": "Separate and remove the upper receiver & barrel assembly.",
+      "detail": "Push the takedown and pivot pins left to right and lift the upper receiver cleanly off the lower receiver.",
+      "move": [0, 0.16, 0],
+      "durationMs": 650,
+      "holdMs": 350,
+      "source": "TRADOC Pam 672-9 (W1)"
+    }
+  ],
+  "functionCheck": [
+    {
+      "id": "chk_01",
+      "part": "part_lower",
+      "tag": "SAFE CHECK",
+      "prompt": "Charge rifle, place selector on SAFE, and pull trigger.",
+      "detail": "Pull and release the charging handle, verify selector is on SAFE, and squeeze the trigger.",
+      "check": "Hammer must NOT fall.",
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "chk_02",
+      "part": "part_ch",
+      "tag": "SEMI CHECK",
+      "prompt": "Place on SEMI, pull & hold trigger, charge weapon, release for click, and pull again.",
+      "detail": "Hammer falls on first pull; keep trigger held, charge weapon, release slowly for audible reset click, then pull trigger again.",
+      "check": "Audible reset click heard and hammer falls on second pull.",
+      "anim": {
+        "move": [-0.09, 0, 0],
+        "hold": false,
+        "pauseMs": 280,
+        "durationMs": 340
+      },
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "chk_03",
+      "part": "part_ch",
+      "tag": "BURST / AUTO",
+      "prompt": "Place on BURST (or AUTO), pull & hold trigger, charge 3 times, release and pull.",
+      "detail": "On Burst: pull trigger (falls), hold trigger, charge 3 times, release trigger, pull again (hammer falls).",
+      "check": "Burst/Auto cam cycles properly and hammer falls after reset.",
+      "anim": {
+        "move": [-0.09, 0, 0],
+        "hold": false,
+        "pauseMs": 240,
+        "durationMs": 300
+      },
+      "source": "TRADOC Pam 672-9 (W1)"
+    },
+    {
+      "id": "chk_04",
+      "part": "part_lower",
+      "tag": "FINAL SAFE",
+      "prompt": "Place selector on SAFE and close the ejection port cover.",
+      "detail": "Confirm selector is on SAFE and the dust cover is snapped closed.",
+      "check": "M4 passes operator functions check.",
+      "source": "TRADOC Pam 672-9 (W1)"
+    }
+  ]
+}

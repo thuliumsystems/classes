@@ -1,10 +1,62 @@
 {
-  "notice": "Steps copied from your ESB 2026 slideshow (slide 5). Verify them against the operator's manual before relying on them.",
+  "notice": "Full W6 M17/M18 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com (Part 1: 30s Clear & Disassemble · Part 2: 45s Assemble & Functions Check).",
   "steps": [
-    { "id": "s1", "text": "Clear the weapon", "detail": "Magazine out, slide to the rear, inspect the chamber (visual + tactile)." },
-    { "id": "s2", "text": "Rotate the takedown lever", "detail": "Left side, 90° downward." },
-    { "id": "s3", "text": "Slide forward and remove it from the frame" },
-    { "id": "s4", "text": "Remove the recoil spring assembly" },
-    { "id": "s5", "text": "Remove the barrel from the slide" }
+    {
+      "id": "s1",
+      "phase": "Clear (30s)",
+      "text": "Point in a safe direction, place on SAFE, and remove the magazine",
+      "detail": "Keep muzzle pointed downrange throughout the station."
+    },
+    {
+      "id": "s2",
+      "phase": "Clear (30s)",
+      "text": "Lock the slide to the rear and inspect chamber, magazine well, and bolt face",
+      "detail": "Visual and physical check to confirm no ammunition is present."
+    },
+    {
+      "id": "s3",
+      "phase": "Disassemble",
+      "text": "With slide locked rear, rotate the takedown lever 90° downward",
+      "detail": "Left side of the grip module."
+    },
+    {
+      "id": "s4",
+      "phase": "Disassemble",
+      "text": "Ease the slide assembly forward and off the grip module / receiver"
+    },
+    {
+      "id": "s5",
+      "phase": "Disassemble",
+      "text": "Remove the recoil spring and guide rod assembly from the slide",
+      "detail": "Under tension — control it as you lift it out."
+    },
+    {
+      "id": "s6",
+      "phase": "Disassemble",
+      "text": "Remove the barrel from the slide",
+      "detail": "Place all parts on their nomenclature labels and stand to stop Part 1 timer."
+    },
+    {
+      "id": "s7",
+      "phase": "Reassemble (45s)",
+      "text": "Install the barrel and recoil spring assembly back into the slide"
+    },
+    {
+      "id": "s8",
+      "phase": "Reassemble (45s)",
+      "text": "Align slide on rails, push fully rear, lock slide, rotate takedown lever upward, and release slide forward"
+    },
+    {
+      "id": "s9",
+      "phase": "Check",
+      "text": "Insert empty magazine, retract and release slide (must lock rear), drop magazine, and release slide forward",
+      "detail": "Verifies magazine catch and slide stop lock-back."
+    },
+    {
+      "id": "s10",
+      "phase": "Check",
+      "text": "Place on FIRE, squeeze & hold trigger, rack slide, release for light reset click, squeeze for loud click, then place on SAFE",
+      "detail": "Return pistol to the flat surface and stand to stop Part 2 timer."
+    }
   ]
 }

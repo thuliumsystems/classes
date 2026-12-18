@@ -1,0 +1,135 @@
+{
+  "notice": "10 Patrol Lane questions covering P1–P7 and ESB3–ESB5, time standards, and critical NO-GO rules (TRADOC Pamphlet 672-9 / esbguide.com).",
+  "questions": [
+    {
+      "domain": "P5 · CBRN",
+      "q": "What is the hard time limit to don your protective mask in P5 (CBRN Operations)?",
+      "opts": [
+        "9 seconds (instant NO-GO if exceeded)",
+        "15 seconds",
+        "30 seconds",
+        "1 minute"
+      ],
+      "ans": 0,
+      "exp": "Donning the protective mask must be completed within 9 seconds (instant NO-GO if exceeded), followed by 1 minute to clear/seal and 5 minutes total for decon.",
+      "source": "TRADOC Pam 672-9 (P5)"
+    },
+    {
+      "domain": "ESB5 · CBRN Markers",
+      "q": "When emplacing triangular CBRN contamination markers (ESB5, 15 min), which way must the marker face?",
+      "opts": [
+        "Facing INTO the contaminated area",
+        "Facing AWAY from the contaminated area (facing approaching friendly troops)",
+        "Always facing magnetic north",
+        "Laid flat on the ground"
+      ],
+      "ans": 1,
+      "exp": "Critical rule: CBRN markers must face AWAY from the contamination so approaching personnel see the hazard warning before entering, followed by a CBRN-1 report.",
+      "source": "TRADOC Pam 672-9 (ESB5)"
+    },
+    {
+      "domain": "P3 · DAGR / GPS",
+      "q": "Before navigating with the DAGR (P3, 15 min), what datum, grid format, and minimum satellite count must you verify?",
+      "opts": [
+        "NAD-27, Lat/Long, 2 satellites",
+        "WGS-84, MGRS, at least 4 satellites",
+        "WGS-84, UTM, 1 satellite",
+        "Any datum, 3 satellites"
+      ],
+      "ans": 1,
+      "exp": "Configure the DAGR to datum WGS-84 and format MGRS, and acquire a minimum of 4 satellites for an accurate 3D fix.",
+      "source": "TRADOC Pam 672-9 (P3)"
+    },
+    {
+      "domain": "P4 · Camouflage",
+      "q": "When applying face camouflage paint (P4), where do you put DARK vs. LIGHT paint?",
+      "opts": [
+        "Dark paint in shadows/recesses; light paint on high points",
+        "Dark paint on high points/shine areas (forehead, nose, cheekbones, chin); light paint in shadows",
+        "Solid green across the entire face",
+        "Only on the cheeks and hands"
+      ],
+      "ans": 1,
+      "exp": "Flatten facial features by putting dark paint on natural highlights/high points (forehead, cheekbones, nose, chin) and light paint in shadow areas (around eyes, under nose/chin).",
+      "source": "TRADOC Pam 672-9 (P4)"
+    },
+    {
+      "domain": "P6 · Resection",
+      "q": "How do you determine your own unknown 8-digit grid location using map resection (P6)?",
+      "opts": [
+        "Plot forward azimuths from your position to two terrain features",
+        "Convert magnetic azimuths to two or more known points into grid back-azimuths and plot their intersection",
+        "Measure straight-line distance from one road intersection",
+        "Use only contour lines without a compass"
+      ],
+      "ans": 1,
+      "exp": "Sight at least two known terrain features, convert magnetic azimuths to grid azimuths using the G-M angle, compute the back-azimuths, and plot where the lines intersect to get an 8-digit grid.",
+      "source": "TRADOC Pam 672-9 (P6)"
+    },
+    {
+      "domain": "P7 · SALUTE / SPOT",
+      "q": "What are the 6 required elements of a SALUTE / SPOT report (P7, 5m obs + 10m report)?",
+      "opts": [
+        "Situation, Action, Logistics, Unit, Terrain, Extraction",
+        "Size, Activity, Location, Unit, Time (Zulu), Equipment",
+        "Strength, Armor, Line, Urgency, Target, Elevation",
+        "Sector, Ammo, Leader, Uniform, Troops, Escape"
+      ],
+      "ans": 1,
+      "exp": "Every SALUTE / SPOT report must cover Size, Activity, Location, Unit, Time (Zulu), and Equipment.",
+      "source": "TRADOC Pam 672-9 (P7)"
+    },
+    {
+      "domain": "P1 · Move Under Direct Fire",
+      "q": "What is the standard rush duration and sequence when moving under direct fire (P1, 5 min / 100m)?",
+      "opts": [
+        "10–15 second sprint standing upright",
+        "3–5 second rush (Up-Spring-Run-Down), plus high crawl / low crawl as terrain dictates",
+        "Walk at a steady pace while firing from the hip",
+        "Low crawl the entire 100 meters regardless of cover"
+      ],
+      "ans": 1,
+      "exp": "Use 3-to-5 second rushes (Up-Spring-Run-Down) so the enemy cannot track and engage you, switching to high/low crawl where cover is low.",
+      "source": "TRADOC Pam 672-9 (P1)"
+    },
+    {
+      "domain": "ESB3 · Search a Detainee",
+      "q": "During ESB3 (Search a Detainee, 5 min), which mistake triggers an automatic NO-GO?",
+      "opts": [
+        "Searching systematically from top to bottom",
+        "Using unnecessary force or inhumane treatment",
+        "Having a security teammate cover the detainee",
+        "Checking headgear, torso, groin, legs, and boots"
+      ],
+      "ans": 1,
+      "exp": "Humane treatment is strictly graded: unnecessary force or mistreatment of a detainee is an automatic NO-GO.",
+      "source": "TRADOC Pam 672-9 (ESB3)"
+    },
+    {
+      "domain": "ESB4 · Levels of Force",
+      "q": "What is the proper progression of the Progressive Levels of Force (ESB4, 8 min)?",
+      "opts": [
+        "Lethal Force -> Presence -> Verbal Warning",
+        "Presence -> Soft Control -> Hard Control -> Lethal Force (escalate & de-escalate as threat changes)",
+        "Hard Control -> Soft Control -> Presence",
+        "Always start with Hard Control"
+      ],
+      "ans": 1,
+      "exp": "Demonstrate measured escalation and de-escalation: Presence -> Soft Control -> Hard Control -> Lethal Force based on the threat.",
+      "source": "TRADOC Pam 672-9 (ESB4)"
+    },
+    {
+      "domain": "P2 · Tactical Radio",
+      "q": "What is the time standard for operating the tactical handheld radio (P2)?",
+      "opts": [
+        "3 minutes",
+        "5 minutes",
+        "8 minutes",
+        "15 minutes"
+      ],
+      "ans": 2,
+      "exp": "P2 (Tactical Handheld Radio — net entry, prowords, authentication, radio discipline) has an 8-minute time standard.",
+      "source": "TRADOC Pam 672-9 (P2)"
+    }
+  ]
+}

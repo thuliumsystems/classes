@@ -28,6 +28,8 @@ import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer
 const PROCEDURAL = {
   m240b: () => import("../models/m240b_standin.js"),
   m249: () => import("../models/m249.js"),
+  m4: () => import("../models/m4.js"),
+  m17: () => import("../models/m17.js"),
 };
 
 const ORANGE = 0xff8a3d;
@@ -184,6 +186,8 @@ export async function mount(root, { module, data, progress, esc }) {
         <button class="btn" type="button" data-act="confirm" hidden>Confirm step ✓</button>
         <button class="btn" type="button" data-act="reset">Reset</button>
         <span class="spacer"></span>
+        <button class="btn" type="button" data-act="speed" aria-pressed="false" title="Toggle animation speed (1× / 0.5× / 0.25× slow-mo)">1×</button>
+        <button class="btn" type="button" data-act="xray" aria-pressed="false" title="Make receiver see-through to view internal parts">X-Ray</button>
         <button class="btn" type="button" data-act="labels" aria-pressed="false">Labels</button>
         <button class="btn" type="button" data-act="low" aria-pressed="false" title="No shadows, 1× pixel ratio">Low</button>
         <button class="btn" type="button" data-act="view">Reset view</button>
@@ -315,7 +319,9 @@ export async function mount(root, { module, data, progress, esc }) {
       restBox: new THREE.Box3().setFromObject(node),
       state: "installed", // installed | tray
       tint: { base: null, flash: null },
+      xray: false,
       label: null,
+      thumb: "",
     });
   }
   const allRefs = [...Object.keys(data.parts), ...steps.map((s) => s.part), ...clearSteps.map((s) => s.part), ...checkSteps.map((s) => s.part)];
@@ -448,6 +454,82 @@ export async function mount(root, { module, data, progress, esc }) {
     requestRender();
   }
 
+  /* ---------- 3D part thumbnails (rendered once from the loaded model for the side dock) ---------- */
+  function capturePartThumbnails() {
+    const W = 200;
+    const H = 112;
+    const snap = document.createElement("canvas");
+    snap.width = W;
+    snap.height = H;
+    const ctx = snap.getContext("2d");
+    if (!ctx) return;
+
+    const prevBg = scene.background;
+    const prevFog = scene.fog;
+    const prevShadow = renderer.shadowMap.enabled;
+    const prevHemi = hemi.intensity;
+    const prevFill = fill.intensity;
+
+    const hiddenScenery = [];
+    model.children.forEach((c) => {
+      if (!c.name?.startsWith("part_") && c.visible) {
+        c.visible = false;
+        hiddenScenery.push(c);
+      }
+    });
+    ground.visible = false;
+    for (const p of parts.values()) p.obj.visible = false;
+
+    scene.fog = null;
+    scene.background = new THREE.Color(0x131a16);
+    renderer.shadowMap.enabled = false;
+    hemi.intensity = 0.85;
+    fill.intensity = 0.95;
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H, false);
+
+    const tCam = new THREE.PerspectiveCamera(32, W / H, 0.01, 20);
+    const dir = new THREE.Vector3(0.32, 0.36, 0.92).normalize();
+
+    for (const p of parts.values()) {
+      p.obj.visible = true;
+      const center = p.restBox.getCenter(new THREE.Vector3());
+      const corners = cornersOf(p.restBox);
+      let lo = 0.04;
+      let hi = Math.max(2.0, sphere.radius * 4);
+      for (let i = 0; i < 20; i++) {
+        const mid = (lo + hi) / 2;
+        tCam.position.copy(center).addScaledVector(dir, mid);
+        tCam.lookAt(center);
+        tCam.updateMatrixWorld(true);
+        tCam.updateProjectionMatrix();
+        const fits = corners.every((c) => {
+          const v = c.clone().project(tCam);
+          return Math.abs(v.x) <= 0.86 && Math.abs(v.y) <= 0.84 && v.z < 1;
+        });
+        if (fits) hi = mid;
+        else lo = mid;
+      }
+      tCam.position.copy(center).addScaledVector(dir, hi);
+      tCam.lookAt(center);
+      renderer.render(scene, tCam);
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(canvas, 0, 0, W, H);
+      p.thumb = snap.toDataURL("image/png");
+      p.obj.visible = false;
+    }
+
+    for (const p of parts.values()) p.obj.visible = true;
+    for (const c of hiddenScenery) c.visible = true;
+    ground.visible = true;
+    scene.background = prevBg;
+    scene.fog = prevFog;
+    renderer.shadowMap.enabled = prevShadow;
+    hemi.intensity = prevHemi;
+    fill.intensity = prevFill;
+    renderer.setPixelRatio(S.low ? 1 : Math.min(window.devicePixelRatio, 2));
+  }
+
   /* ---------- labels ---------- */
   for (const p of parts.values()) {
     const el = document.createElement("div");
@@ -460,34 +542,56 @@ export async function mount(root, { module, data, progress, esc }) {
     p.label = label;
   }
 
-  /* ---------- tint (clone → highlight → restore → dispose) ---------- */
+  /* ---------- visual state (tint + x-ray cutaway: clone → style → restore → dispose) ---------- */
   const cloneMat = (m) => (Array.isArray(m) ? m.map((x) => x.clone()) : m.clone());
   const disposeMat = (m) => asArray(m).forEach((x) => x.dispose());
 
   function applyTint(p) {
     const color = p.tint.flash ?? p.tint.base;
+    const isXray = Boolean(p.xray) && color == null;
     p.obj.traverse((o) => {
       if (!o.isMesh) return;
-      if (color == null) {
+      if (color == null && !isXray) {
         if (o.userData.origMat) {
           disposeMat(o.material);
           o.material = o.userData.origMat;
           delete o.userData.origMat;
         }
+        o.renderOrder = 0;
         return;
       }
       if (!o.userData.origMat) {
         o.userData.origMat = o.material;
         o.material = cloneMat(o.material);
       }
+      o.renderOrder = isXray ? 2 : 0;
       for (const m of asArray(o.material)) {
         if (m.emissive) {
-          m.emissive.setHex(color);
-          m.emissiveIntensity = 0.72;
+          m.emissive.setHex(color ?? 0x000000);
+          m.emissiveIntensity = color != null ? 0.72 : 0;
         }
+        m.transparent = isXray;
+        m.opacity = isXray ? 0.16 : 1;
+        m.depthWrite = !isXray;
+        m.needsUpdate = true;
       }
     });
     requestRender();
+  }
+
+  function syncXray() {
+    const st = currentStep();
+    const autoSet = new Set(st?.xray ?? []);
+    const manualSet = S.xrayOn
+      ? new Set(["part_receiver", "part_cover", "part_feedtray", "part_upper", "part_lower", "part_slide"])
+      : new Set();
+    for (const p of parts.values()) {
+      const want = p.state === "installed" && (autoSet.has(p.id) || manualSet.has(p.id)) && st?.part !== p.id;
+      if (p.xray !== want) {
+        p.xray = want;
+        applyTint(p);
+      }
+    }
   }
 
   const setBase = (p, color) => {
@@ -516,6 +620,8 @@ export async function mount(root, { module, data, progress, esc }) {
     busy: false,
     selected: null,
     wrongDock: null,
+    speed: 1, // 1 | 0.5 | 0.25 (slow motion)
+    xrayOn: false,
     labelsOn: false,
     low: false,
     err: { clear: 0, dis: 0, re: 0, check: 0 },
@@ -533,11 +639,13 @@ export async function mount(root, { module, data, progress, esc }) {
   };
   const currentStep = () => (guided() ? phaseSteps()[S.step] ?? null : null);
 
+  const scaledMs = (ms) => Math.max(1, Math.round(ms / S.speed));
+
   /* ---------- part animation ---------- */
   function animatePart(p, toPos, toRot, ms, arc = 0) {
     const fromPos = p.obj.position.clone();
     const fromRot = new THREE.Vector3(p.obj.rotation.x, p.obj.rotation.y, p.obj.rotation.z);
-    return animate(ms, (k) => {
+    return animate(scaledMs(ms), (k) => {
       p.obj.position.lerpVectors(fromPos, toPos, k);
       if (arc) p.obj.position.y += Math.sin(Math.PI * k) * arc;
       p.obj.rotation.set(
@@ -558,18 +666,45 @@ export async function mount(root, { module, data, progress, esc }) {
     return { pos, rot };
   }
 
+  function waypointsOf(st) {
+    if (Array.isArray(st.path) && st.path.length) return st.path;
+    return [st.move];
+  }
+
   async function animateOut(p, st) {
-    const out = poseFrom(p, st.move, st.rotate);
-    await animatePart(p, out.pos, out.rot, st.durationMs ?? 500);
+    const pts = waypointsOf(st);
+    const totalMs = st.durationMs ?? 550;
+    const segMs = totalMs / pts.length;
+    for (let i = 0; i < pts.length; i++) {
+      const rot = i === pts.length - 1 ? st.rotate : [0, 0, 0];
+      const pose = poseFrom(p, pts[i], rot);
+      await animatePart(p, pose.pos, pose.rot, segMs);
+      if (disposed) return;
+    }
+    const hold = st.holdMs ?? 280;
+    if (hold > 0) await wait(scaledMs(hold));
+    if (disposed) return;
     p.obj.visible = false;
   }
 
   async function animateIn(p, st) {
-    const out = poseFrom(p, st.move, st.rotate);
-    p.obj.position.copy(out.pos);
-    p.obj.rotation.set(out.rot.x, out.rot.y, out.rot.z);
+    const pts = [...waypointsOf(st)].reverse();
+    const totalMs = st.durationMs ?? 550;
+    const segMs = totalMs / pts.length;
+    const start = poseFrom(p, pts[0], st.rotate);
+    p.obj.position.copy(start.pos);
+    p.obj.rotation.set(start.rot.x, start.rot.y, start.rot.z);
     p.obj.visible = true;
-    await animatePart(p, p.rest.pos, p.rest.rot, st.durationMs ?? 500);
+    requestRender();
+    const hold = st.holdMs ? Math.round(st.holdMs * 0.6) : 180;
+    if (hold > 0) await wait(scaledMs(hold));
+    if (disposed) return;
+    for (let i = 1; i < pts.length; i++) {
+      const pose = poseFrom(p, pts[i], [0, 0, 0]);
+      await animatePart(p, pose.pos, pose.rot, segMs);
+      if (disposed) return;
+    }
+    await animatePart(p, p.rest.pos, p.rest.rot, segMs);
   }
 
   /** Micro-animations for Clear and Function Check steps (bolt pull, cover hinge, feed tray lift, etc.). */
@@ -587,7 +722,7 @@ export async function mount(root, { module, data, progress, esc }) {
     const target = poseFrom(p, st.anim.move ?? [0, 0, 0], st.anim.rotate ?? [0, 0, 0]);
     await animatePart(p, target.pos, target.rot, ms);
     if (!st.anim.hold) {
-      await wait(st.anim.pauseMs ?? 240);
+      await wait(scaledMs(st.anim.pauseMs ?? 240));
       if (disposed) return;
       await animatePart(p, p.rest.pos, p.rest.rot, ms);
     }
@@ -608,6 +743,7 @@ export async function mount(root, { module, data, progress, esc }) {
     for (const p of parts.values()) {
       p.tint.base = null;
       p.tint.flash = null;
+      p.xray = false;
       applyTint(p);
     }
   }
@@ -736,7 +872,10 @@ export async function mount(root, { module, data, progress, esc }) {
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     scene.updateMatrixWorld(true);
-    const visibleMeshes = pickMeshes.filter((m) => parts.get(m.userData.partId)?.obj.visible);
+    const visibleMeshes = pickMeshes.filter((m) => {
+      const p = parts.get(m.userData.partId);
+      return p?.obj.visible && !p.xray;
+    });
     const hit = ray.intersectObjects(visibleMeshes, false)[0];
     return hit ? parts.get(hit.object.userData.partId) : null;
   }
@@ -858,7 +997,10 @@ export async function mount(root, { module, data, progress, esc }) {
         const isSel = !guided() && S.selected === p;
         const isWrong = S.wrongDock === p.id;
         return `<button type="button" class="dock-item${isNext ? " is-next" : ""}${isSel ? " is-sel" : ""}${isWrong ? " is-wrong" : ""}" data-dock-part="${esc(p.id)}">
-          <span class="dock-idx">${idx}</span>
+          <span class="dock-thumb-wrap">
+            ${p.thumb ? `<img class="dock-thumb" src="${p.thumb}" alt="" />` : ""}
+            <span class="dock-idx">${idx}</span>
+          </span>
           <span class="dock-name">${esc(p.name)}</span>
         </button>`;
       })
@@ -869,6 +1011,7 @@ export async function mount(root, { module, data, progress, esc }) {
     const vis = labelsVisible();
     for (const p of parts.values()) p.label.visible = p.obj.visible && (vis || (!guided() && p === S.selected));
 
+    syncXray();
     renderRail();
     renderDock();
 
@@ -918,6 +1061,10 @@ export async function mount(root, { module, data, progress, esc }) {
     confirmBtn.disabled = S.busy;
 
     root.querySelector('[data-act="reset"]').disabled = S.busy;
+    const speedBtn = root.querySelector('[data-act="speed"]');
+    speedBtn.textContent = S.speed === 1 ? "1×" : `Slow ${S.speed}×`;
+    speedBtn.setAttribute("aria-pressed", String(S.speed < 1));
+    root.querySelector('[data-act="xray"]').setAttribute("aria-pressed", String(S.xrayOn));
     root.querySelector('[data-act="labels"]').setAttribute("aria-pressed", String(S.labelsOn));
     root.querySelector('[data-act="low"]').setAttribute("aria-pressed", String(S.low));
 
@@ -1031,7 +1178,13 @@ export async function mount(root, { module, data, progress, esc }) {
       return completeStep();
     }
     if (act === "reset") resetAll();
-    else if (act === "labels") {
+    else if (act === "speed") {
+      S.speed = S.speed === 1 ? 0.5 : S.speed === 0.5 ? 0.25 : 1;
+      refresh();
+    } else if (act === "xray") {
+      S.xrayOn = !S.xrayOn;
+      refresh();
+    } else if (act === "labels") {
       S.labelsOn = !S.labelsOn;
       refresh();
     } else if (act === "low") {
@@ -1096,6 +1249,7 @@ export async function mount(root, { module, data, progress, esc }) {
     };
   }
 
+  capturePartThumbnails();
   resize();
   refresh();
 

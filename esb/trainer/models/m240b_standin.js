@@ -85,10 +85,12 @@ export function build() {
     for (let i = 0; i < 6; i++) holes.push(cylZ(0.005, 0.002, -0.27 + i * 0.03, A - 0.008, 0.0435, 12));
     const socket = new THREE.CircleGeometry(0.021, 24).rotateY(Math.PI / 2).translate(0.2755, A, 0);
 
-    // Barrel-locking latch bracket and forward rail
+    // Barrel-locking latch bracket, forward rail, and non-reciprocating cocking handle on receiver track
     const small = [
       rbox(0.03, 0.016, 0.03, 0.245, A - 0.0725, 0, 0.003),
       rail(0.17, 0.235, A + 0.057),
+      cylZ(0.0048, 0.054, 0.03, A + 0.004, 0.045, 12),
+      rbox(0.022, 0.016, 0.018, 0.03, A + 0.004, 0.074, 0.004),
     ];
 
     // Gas regulator brass indicator band
@@ -308,25 +310,31 @@ export function build() {
   /* ======================= BOLT + OPERATING ROD ASSEMBLY ======================= */
   {
     const carrier = [
-      rbox(0.2, 0.032, 0.04, 0.06, A - 0.012, 0, 0.004),
-      rbox(0.05, 0.02, 0.03, 0.02, A + 0.01, 0, 0.003),
-      cylX(0.16, 0.015, 0.19, 0.0135, A - 0.012, 0, 20), // bolt head
+      rbox(0.21, 0.032, 0.042, 0.055, A - 0.011, 0, 0.004), // main bolt carrier body
+      rbox(0.055, 0.022, 0.032, 0.015, A + 0.011, 0, 0.003), // top feed cam roller lug
+      cylY(0.006, 0.006, 0.014, 0.015, A + 0.025, 0, 12), // feed cam roller
+      cylX(0.16, 0.0155, 0.195, 0.014, A - 0.011, 0, 22), // bolt head
+      rbox(0.038, 0.009, 0.012, 0.155, A - 0.006, 0.016, 0.002), // extractor
+      rbox(0.052, 0.014, 0.032, -0.02, A - 0.028, 0, 0.003), // sear notch block
     ];
-    const camslot = rbox(0.09, 0.006, 0.002, 0.07, A - 0.012, 0.0205, 0.001);
+    const camslot = rbox(0.095, 0.007, 0.003, 0.065, A - 0.011, 0.0215, 0.001);
     const orod = [
-      cylX(0.16, 0.0075, 0.5, 0.0075, A - 0.047, 0, 14), // operating rod to the piston
-      rbox(0.014, 0.05, 0.02, 0.17, A - 0.03, 0, 0.003), // link down to the rod
-      cylX(0.5, 0.0125, 0.525, 0.0125, A - 0.047, 0, 18), // piston head
+      cylX(0.155, 0.008, 0.495, 0.008, A - 0.047, 0, 16), // operating rod to gas piston
+      rbox(0.02, 0.052, 0.022, 0.168, A - 0.029, 0, 0.003), // operating rod yoke/link
+      cylX(0.495, 0.013, 0.528, 0.013, A - 0.047, 0, 20), // gas piston head
     ];
-    // Cocking handle through the right wall
-    const handleStem = cylZ(0.0045, 0.052, 0.03, A + 0.004, 0.044, 12);
-    const handleKnob = rbox(0.02, 0.014, 0.016, 0.03, A + 0.004, 0.072, 0.004);
+    // Bright machined piston rings + guide collar on operating rod
+    const rings = [
+      cylX(0.501, 0.0142, 0.505, 0.0142, A - 0.047, 0, 20),
+      cylX(0.511, 0.0142, 0.515, 0.0142, A - 0.047, 0, 20),
+      cylX(0.521, 0.0142, 0.525, 0.0142, A - 0.047, 0, 20),
+      cylX(0.28, 0.011, 0.295, 0.011, A - 0.047, 0, 16),
+    ];
     root.add(
       makePart("part_bolt", [0.15, A - 0.012, 0], [
-        mesh(merge(carrier), M.steel),
+        mesh(merge([...carrier, ...rings]), M.steel),
         mesh(camslot, M.hole),
         mesh(merge(orod), M.wear),
-        mesh(merge([handleStem, handleKnob]), M.black),
       ])
     );
   }

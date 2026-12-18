@@ -14,9 +14,9 @@ Objetivo: para cada arma desmontável do Weapons Lane, um módulo no ESB Trainer
 |---|---|---|---|
 | M240B | sim | FM 3-22.68 par. 3-7 | FEITO (3D + 2D) |
 | M249 | sim | FM 3-22.68 cap. 2, par. 2-6 | FEITO (3D + 2D) |
-| M17/M18 | sim | TM 9-1005-470-23&P tem Distribution C (restrito); TC 3-23.35 (público) cobre só a M9 | BLOQUEADO: precisa de fonte pública do M17 (ou usar o que o slideshow tem, marcado verificar) |
+| M17/M18 | sim | TRADOC Pam 672-9 (W6) / esbguide.com | FEITO (3D + 2D: 30s Clear & Disassemble / 45s Assemble & Check) |
 | M320 | só DNS | TM 3-22.31 (2010, público), Apêndice C | FEITO só 2D: a fonte pública descreve apenas limpar + retirar o DNS, sem field strip |
-| M4/M16A4 | sim | TM 9-1005-319-23&P (público), paras 2-12/2-13 | FEITO só 2D. 3D pendente: peças aninhadas (carrier dentro do upper) exigem suporte do viewer; passos de separar receivers vêm do guia de bolso, marcar verificar |
+| M4/M16A4 | sim | TM 9-1005-319-23&P (público) + TRADOC Pam 672-9 (W1) | FEITO (3D + 2D com X-Ray no BCG/buffer e Functions Check completo) |
 | M2 .50 | headspace/timing | FM 3-22.65 — fonte ainda não localizada | a pesquisar |
 | AT4, M67, Claymore | não (sem field strip) | só quiz/2D de emprego | fora do 3D |
 

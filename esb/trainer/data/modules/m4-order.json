@@ -1,52 +1,81 @@
 {
-  "notice": "Based on TM 9-1005-319-23&P (public release), paras 2-12 and 2-13. The receiver-separation steps come from the operator's pocket guide and should be checked against TM 9-1005-319-10. Optional deeper steps (extractor, buffer and action spring) are not included.",
+  "notice": "Full W1 M4/M16 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com & TM 9-1005-319-23&P (Final Event: 2:30 disassemble / 2:30 assemble & functions check).",
   "steps": [
     {
       "id": "s1",
-      "text": "Clear the rifle",
-      "detail": "Magazine out, bolt locked open, check receiver and chamber, selector on SAFE, then release the bolt."
+      "phase": "Clear",
+      "text": "Point in a safe direction, place selector on SAFE, and remove the magazine",
+      "detail": "If the hammer is forward and selector will not move to SAFE, cock the weapon first, then place on SAFE."
     },
     {
       "id": "s2",
-      "text": "Remove the magazine"
+      "phase": "Clear",
+      "text": "Pull charging handle rearward, lock bolt open, inspect chamber/receiver, and send bolt forward",
+      "detail": "Return charging handle forward, visually and physically verify clear, then release bolt catch (SEMI -> pull trigger -> SAFE)."
     },
     {
       "id": "s3",
-      "text": "Remove the sling"
+      "phase": "Disassemble",
+      "text": "Push out takedown pin and pivot pin (left to right) and separate upper and lower receivers",
+      "detail": "Remove sling first if attached."
     },
     {
       "id": "s4",
-      "text": "Release the takedown pin and push out the receiver pivot pin, then separate the upper and lower receivers"
+      "phase": "Disassemble",
+      "text": "Pull charging handle rearward and remove the bolt carrier group (BCG), then remove charging handle",
+      "detail": "Pull charging handle back and down until it clears the upper receiver keyways."
     },
     {
       "id": "s5",
-      "text": "Pull the charging handle and the bolt carrier rearward"
+      "phase": "Disassemble",
+      "text": "Remove firing pin retaining pin and let the firing pin drop out the rear of the carrier",
+      "detail": "Pull retaining pin from the left side; do not spread or bend its legs."
     },
     {
       "id": "s6",
-      "text": "Remove the bolt carrier assembly and bolt"
+      "phase": "Disassemble",
+      "text": "Rotate bolt cam pin 90° and lift it straight up, then pull the bolt assembly forward out of the carrier",
+      "detail": "Cam pin must be reinstalled before firing."
     },
     {
       "id": "s7",
-      "text": "Remove the charging handle"
+      "phase": "Disassemble",
+      "text": "Remove extractor pin, extractor, and extractor spring from the bolt (if required by lane)",
+      "detail": "Press extractor while pushing out the extractor pin."
     },
     {
       "id": "s8",
-      "text": "Remove the firing pin retaining pin",
-      "detail": "Do not spread or close its legs."
+      "phase": "Disassemble",
+      "text": "Depress buffer retainer and remove the buffer and action spring from the lower receiver",
+      "detail": "Control the buffer — the action spring is under tension."
     },
     {
       "id": "s9",
-      "text": "Tilt the carrier and catch the firing pin as it drops out"
+      "phase": "Reassemble",
+      "text": "Reinstall buffer & action spring, reassemble BCG (extractor, bolt, cam pin 90°, firing pin, retaining pin), and insert with charging handle",
+      "detail": "Ensure bolt is extended forward in the carrier and firing pin retaining pin passes behind the firing pin collar."
     },
     {
       "id": "s10",
-      "text": "Rotate the bolt cam pin a quarter turn and lift it straight up",
-      "detail": "The cam pin must be reinstalled before firing."
+      "phase": "Reassemble",
+      "text": "Join upper and lower receivers and push pivot pin and takedown pin closed (right to left)"
     },
     {
       "id": "s11",
-      "text": "Remove the bolt assembly from the bolt carrier"
+      "phase": "Check",
+      "text": "Functions check SAFE: charge weapon, place on SAFE, and pull trigger (hammer must NOT fall)"
+    },
+    {
+      "id": "s12",
+      "phase": "Check",
+      "text": "Functions check SEMI: pull trigger (hammer falls), hold trigger, charge, release slowly for audible click, pull again (hammer falls)",
+      "detail": "Confirm disconnector reset click before second trigger pull."
+    },
+    {
+      "id": "s13",
+      "phase": "Check",
+      "text": "Functions check BURST / AUTO, then return selector to SAFE and close ejection port cover",
+      "detail": "Burst: pull trigger (falls), hold trigger, charge 3 times, release, pull (falls). End on SAFE with dust cover closed."
     }
   ]
 }

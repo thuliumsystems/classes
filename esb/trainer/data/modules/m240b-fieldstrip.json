@@ -113,17 +113,23 @@
       "part": "part_spring",
       "prompt": "Remove the driving spring rod assembly.",
       "detail": "Push the rod assembly forward and up to free its retaining stud, then pull it rearward out of the receiver. Keep your face away: it is under tension.",
-      "move": [-0.1, 0.2, 0],
-      "durationMs": 600,
+      "move": [-0.52, 0.1, 0],
+      "path": [[-0.42, 0.01, 0], [-0.54, 0.12, 0]],
+      "xray": ["part_receiver", "part_cover", "part_feedtray"],
+      "durationMs": 850,
+      "holdMs": 400,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
       "id": "step_03",
       "part": "part_bolt",
       "prompt": "Remove the bolt and operating rod assembly.",
-      "detail": "Pull the cocking handle to the rear, push the bolt face rearward until the assembly shows at the rear of the receiver, then pull it out. Return the cocking handle forward. (Pulling the trigger may be needed to release the bolt.)",
-      "move": [-0.6, 0.06, 0],
-      "durationMs": 700,
+      "detail": "Pull the cocking handle to the rear, push the bolt face rearward until the assembly shows at the rear of the receiver, then pull it straight out the back. Return the cocking handle forward.",
+      "move": [-0.84, 0.08, 0],
+      "path": [[-0.28, 0, 0], [-0.82, 0, 0], [-0.86, 0.08, 0]],
+      "xray": ["part_receiver", "part_cover", "part_feedtray"],
+      "durationMs": 1400,
+      "holdMs": 750,
       "source": "FM 3-22.68, para 3-7 (general disassembly)"
     },
     {
@@ -201,10 +207,10 @@
       "id": "chk_04",
       "part": "part_cover",
       "tag": "FINAL CHECK",
-      "prompt": "Verify cover latches, barrel lock and buttstock latch are secure.",
-      "detail": "Confirm cover latches engage, barrel locking latch holds the barrel tight, and buttstock back-plate latch is seated.",
-      "check": "All groups locked; weapon passes operator function check.",
-      "source": "FM 3-22.68, para 3-11 (function check)"
+      "prompt": "Verify safety will NOT engage with bolt forward, and confirm cover, barrel & stock latches are secure.",
+      "detail": "With the bolt forward, attempt to push safety to SAFE (it must NOT engage on SAFE). Confirm cover latches, barrel locking latch, and buttstock latch are seated.",
+      "check": "Safety does not engage with bolt forward; all groups locked.",
+      "source": "TRADOC Pam 672-9 (W3) / FM 3-22.68, para 3-11"
     }
   ]
 }
