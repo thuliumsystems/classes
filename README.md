@@ -1,4 +1,4 @@
-# BSEP, CySA+ & Network+ Study Hub
+# Study Hub — BSEP, CySA+, Network+, NCO & ESB
 
 ## [BSEP — Basic Skill Education Program](bsep/index.html)
 
@@ -12,9 +12,14 @@ Guia interativo em português para a certificação CompTIA CySA+ (CS0-003), com
 
 Estudo do NCO Creed, questões de MOI para Promotional Board e acesso ao material de referência Board MOI.
 
+## [ESB Trainer — Expert Soldier Badge](esb/trainer/index.html)
+
+Plataforma interativa de estudo para o ESB alinhada ao TRADOC Pamphlet 672-9: modelos 3D com Clear, Disassembly, Reassembly e Function Check (M240B, M249, M4 e M17) com câmera lenta e X-Ray, sequências 2D, quizzes das 3 lanes (Weapons, Medical e Patrol) e tabela mestre das 31 tarefas.
+
 ## [ESB US Army 2026 — Slideshow](esb/index.html)
 
 Slideshow full-screen (16 slides) cobrindo as etapas do Expert Soldier Badge (ESB): AFT, Land Nav, Weapons Lane, Medical Lane, Patrol Lane, Communications, CBRN e Ruck March.
+
 ## [Network+ N10-009 — Study Guide](netplus/index.html)
 
 Fourteen selectable modules with expanded instructor notes, previous/next navigation and practice questions, plus the complete 73-question assessment with answer feedback.
