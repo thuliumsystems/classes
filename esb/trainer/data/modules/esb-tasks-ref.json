@@ -25,9 +25,9 @@
         },
         {
           "code": "FINAL",
-          "task": "Final Event — M4/M16 Strip & Check",
+          "task": "M4/M16 Strip & Check (Final Event in the 2022 standard)",
           "time": "2:30 dis / 2:30 asm",
-          "notes": "Performed immediately after the 12-mile march under fatigue: clear, disassemble, assemble, functions check."
+          "notes": "2022 standard: done right after the 12-mile march. Since 1 OCT 2026 the march itself is the final event (USAARMS Pam 672-9, per esbguide.com); confirm with your test board."
         }
       ]
     },

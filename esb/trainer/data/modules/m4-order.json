@@ -1,5 +1,5 @@
 {
-  "notice": "Full W1 M4/M16 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com & TM 9-1005-319-23&P (Final Event: 2:30 disassemble / 2:30 assemble & functions check).",
+  "notice": "M4/M16 operator flow from TM 9-1005-319-23&P (paras 2-12 and 2-13) and STP 21-1-SMCT, paraphrased. Times: 2:30 / 2:30, 2022 standard.",
   "steps": [
     {
       "id": "s1",
@@ -17,7 +17,7 @@
       "id": "s3",
       "phase": "Disassemble",
       "text": "Push out takedown pin and pivot pin (left to right) and separate upper and lower receivers",
-      "detail": "Remove sling first if attached."
+      "detail": "Leave the sling on: it keeps both halves together."
     },
     {
       "id": "s4",
@@ -40,39 +40,33 @@
     {
       "id": "s7",
       "phase": "Disassemble",
-      "text": "Remove extractor pin, extractor, and extractor spring from the bolt (if required by lane)",
-      "detail": "Press extractor while pushing out the extractor pin."
-    },
-    {
-      "id": "s8",
-      "phase": "Disassemble",
       "text": "Depress buffer retainer and remove the buffer and action spring from the lower receiver",
       "detail": "Control the buffer — the action spring is under tension."
     },
     {
-      "id": "s9",
+      "id": "s8",
       "phase": "Reassemble",
-      "text": "Reinstall buffer & action spring, reassemble BCG (extractor, bolt, cam pin 90°, firing pin, retaining pin), and insert with charging handle",
+      "text": "Reinstall buffer & action spring, reassemble BCG (bolt, cam pin 90°, firing pin, retaining pin), and insert with charging handle",
       "detail": "Ensure bolt is extended forward in the carrier and firing pin retaining pin passes behind the firing pin collar."
     },
     {
-      "id": "s10",
+      "id": "s9",
       "phase": "Reassemble",
       "text": "Join upper and lower receivers and push pivot pin and takedown pin closed (right to left)"
     },
     {
-      "id": "s11",
+      "id": "s10",
       "phase": "Check",
       "text": "Functions check SAFE: charge weapon, place on SAFE, and pull trigger (hammer must NOT fall)"
     },
     {
-      "id": "s12",
+      "id": "s11",
       "phase": "Check",
       "text": "Functions check SEMI: pull trigger (hammer falls), hold trigger, charge, release slowly for audible click, pull again (hammer falls)",
       "detail": "Confirm disconnector reset click before second trigger pull."
     },
     {
-      "id": "s13",
+      "id": "s12",
       "phase": "Check",
       "text": "Functions check BURST / AUTO, then return selector to SAFE and close ejection port cover",
       "detail": "Burst: pull trigger (falls), hold trigger, charge 3 times, release, pull (falls). End on SAFE with dust cover closed."

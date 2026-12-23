@@ -1,5 +1,5 @@
 {
-  "notice": "Full W6 M17/M18 operator flow aligned with TRADOC Pamphlet 672-9 / esbguide.com (Part 1: 30s Clear & Disassemble · Part 2: 45s Assemble & Functions Check).",
+  "notice": "Order from the SIG SAUER commercial M17/M18 operator's manual (sections 9.8, 12.1, 12.5 and 13.0), paraphrased. Times: 30 s / 45 s, 2022 standard.",
   "steps": [
     {
       "id": "s1",
@@ -16,13 +16,13 @@
     {
       "id": "s3",
       "phase": "Disassemble",
-      "text": "With slide locked rear, rotate the takedown lever 90° downward",
+      "text": "With the slide locked to the rear, rotate the takedown lever clockwise until it stops",
       "detail": "Left side of the grip module."
     },
     {
       "id": "s4",
       "phase": "Disassemble",
-      "text": "Ease the slide assembly forward and off the grip module / receiver"
+      "text": "Pull the slide back slightly to drop the slide catch, then guide the slide forward off the frame"
     },
     {
       "id": "s5",
@@ -44,7 +44,7 @@
     {
       "id": "s8",
       "phase": "Reassemble (45s)",
-      "text": "Align slide on rails, push fully rear, lock slide, rotate takedown lever upward, and release slide forward"
+      "text": "Slide onto the rails, lock it to the rear, return the takedown lever to horizontal, release the slide"
     },
     {
       "id": "s9",

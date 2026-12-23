@@ -18,7 +18,7 @@ const crumbs = document.getElementById("crumbs");
 const controllers = {
   quiz: () => import("./quiz.js"),
   sequence: () => import("./sequence.js"),
-  viewer3d: () => import("./viewer.js"),
+  viewer3d: () => import("./drill.js"),
   reference: () => import("./reference.js"),
 };
 
@@ -67,7 +67,7 @@ function validateCatalog(c) {
     else seen.add(m.id);
     if (!m.title) problems.push(`${where}: missing "title".`);
     if (!controllers[m.type]) problems.push(`${where}: unknown type "${m.type}" (use ${Object.keys(controllers).join(", ")}).`);
-    if (m.type !== "reference" && !m.dataFile) problems.push(`${where}: missing "dataFile".`);
+    if (m.type === "viewer3d" ? !m.asset : m.type !== "reference" && !m.dataFile) problems.push(`${where}: missing "${m.type === "viewer3d" ? "asset" : "dataFile"}".`);
   });
   return problems;
 }

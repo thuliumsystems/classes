@@ -3,15 +3,13 @@
     {
       "id": "m240b-fieldstrip",
       "category": "weapons",
-      "title": "W3 · M240B — Field Strip (3D)",
-      "summary": "Clear, disassemble (3m), reassemble & function check (3m) in 3D with slow-mo & X-Ray.",
+      "title": "W3 · M240B — 3D Drill",
+      "summary": "Clear, disassemble, assemble and functions check, step by step in 3D, with X-ray, memory test and timer.",
       "type": "viewer3d",
-      "dataFile": "data/modules/m240b-fieldstrip.json",
-      "asset": "procedural:m240b",
-      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68 para 3-6 to 3-11; time standards: TRADOC Pam 672-9 (W3).",
+      "asset": "m240b",
+      "source": "FM 3-22.68 (Jan 2003), chapter 3",
       "references": [
-        "FM 3-22.68, chapter 3 (M240B)",
-        "TRADOC Pamphlet 672-9 (W3 · 3m dis / 3m asm & check)"
+        "FM 3-22.68, paras 3-6 to 3-11 (M240B)"
       ]
     },
     {
@@ -25,15 +23,13 @@
     {
       "id": "m249-fieldstrip",
       "category": "weapons",
-      "title": "W2 · M249 — Field Strip (3D)",
-      "summary": "Clear, disassemble (3m), reassemble & function check (3m) in 3D with slow-mo & X-Ray.",
+      "title": "W2 · M249 — 3D Drill",
+      "summary": "Clear, disassemble, assemble and functions check, step by step in 3D, with X-ray, memory test and timer.",
       "type": "viewer3d",
-      "dataFile": "data/modules/m249-fieldstrip.json",
-      "asset": "procedural:m249",
-      "source": "Procedural model built for this trainer. Sequence: FM 3-22.68 chapter 2; time standards: TRADOC Pam 672-9 (W2).",
+      "asset": "m249",
+      "source": "FM 3-22.68 (Jan 2003), chapter 1",
       "references": [
-        "FM 3-22.68, chapter 2 (M249)",
-        "TRADOC Pamphlet 672-9 (W2 · 3m dis / 3m asm & check)"
+        "FM 3-22.68, paras 1-5 to 1-10 (M249)"
       ]
     },
     {
@@ -47,25 +43,24 @@
     {
       "id": "m4-fieldstrip",
       "category": "weapons",
-      "title": "W1 · M4 Carbine — Field Strip (3D)",
-      "summary": "Clear, disassemble (2:30), reassemble & functions check (2:30) in 3D with BCG/buffer X-Ray & slow-mo.",
+      "title": "W1 · M4 / M4A1 — 3D Drill",
+      "summary": "Clear, disassemble, assemble and functions check (AUTO or BURST), step by step in 3D, with X-ray, memory test and timer.",
       "type": "viewer3d",
-      "dataFile": "data/modules/m4-fieldstrip.json",
-      "asset": "procedural:m4",
-      "source": "Procedural model built for this trainer. Sequence: TRADOC Pam 672-9 (W1) / TM 9-1005-319-23&P.",
+      "asset": "m4",
+      "source": "STP 21-1-SMCT; NCO Academy Hawaii ESB prep book",
       "references": [
-        "TRADOC Pamphlet 672-9 (W1 · Final Event 2:30 / 2:30)",
-        "TM 9-1005-319-23&P"
+        "STP 21-1-SMCT",
+        "NCO Academy Hawaii ESB prep book"
       ]
     },
     {
       "id": "m4-order",
       "category": "weapons",
       "title": "W1 · M4 / M16A4 — Field Strip Order",
-      "summary": "Tap the field-strip steps in order (2D). Final Event: 2:30 dis / 2:30 asm.",
+      "summary": "Tap the clear, field-strip, assembly and check steps in order (2D, 2:30 / 2:30, 2022 standard).",
       "type": "sequence",
       "dataFile": "data/modules/m4-order.json",
-      "source": "TM 9-1005-319-23&P, paras 2-12 and 2-13; TRADOC Pam 672-9 (W1)"
+      "source": "TM 9-1005-319-23&P, paras 2-12 and 2-13; STP 21-1-SMCT"
     },
     {
       "id": "m320-order",
@@ -79,15 +74,13 @@
     {
       "id": "m17-fieldstrip",
       "category": "weapons",
-      "title": "W6 · M17 Pistol — Field Strip (3D)",
-      "summary": "Clear & disassemble (30s), assemble & functions check (45s) in 3D with slide X-Ray & slow-mo.",
+      "title": "W6 · M17 / M18 — 3D Drill",
+      "summary": "Clear, disassemble, assemble and functions check, step by step in 3D, with X-ray, memory test and timer.",
       "type": "viewer3d",
-      "dataFile": "data/modules/m17-fieldstrip.json",
-      "asset": "procedural:m17",
-      "source": "Procedural model built for this trainer. Sequence: TRADOC Pam 672-9 (W6) / esbguide.com.",
+      "asset": "m17",
+      "source": "SIG SAUER M17/M18 operator's manual (commercial, REV05)",
       "references": [
-        "TRADOC Pamphlet 672-9 (W6 · 30s / 45s)",
-        "esbguide.com"
+        "SIG SAUER M17/M18 operator's manual, sections 9.8, 12.1, 12.5 and 13.0"
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "notice": "Full step-by-step order from FM 3-22.68 (Chapter 3, M240B): Clear -> General disassembly -> Reassembly -> Function check.",
+  "notice": "Order from FM 3-22.68 (January 2003), chapter 3 (M240B), paras 3-6 to 3-11, paraphrased.",
   "steps": [
     {
       "id": "s1",
@@ -57,7 +57,7 @@
     {
       "id": "s10",
       "phase": "Disassemble",
-      "text": "Remove the barrel assembly",
+      "text": "Remove the barrel assembly, then its gas collar, regulator plug and heat shield",
       "detail": "Handle to the right, hold the barrel locking latch, rotate the handle upright, push forward and lift."
     },
     {
@@ -76,7 +76,7 @@
       "id": "s13",
       "phase": "Check",
       "text": "Function check: place on FIRE, hold cocking handle, pull trigger, ease bolt forward, and confirm safety will NOT engage on SAFE",
-      "detail": "Bolt rides forward smoothly under control; with bolt forward, safety must not engage on SAFE."
+      "detail": "The try-SAFE check comes from the 2022 ESB task. If the safety engages with the bolt forward, the weapon is not assembled correctly."
     }
   ]
 }

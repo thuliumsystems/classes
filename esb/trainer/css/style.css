@@ -228,217 +228,80 @@ a.btn { display: inline-block; text-decoration: none; white-space: nowrap; }
 .seq-card.ok { border-color: var(--accent); background: rgba(92,154,56,.12); cursor: default; }
 .seq-card.bad { border-color: var(--danger); background: rgba(229,72,77,.12); }
 
-/* ---------- 3D stage ---------- */
-.stage-wrap { display: flex; flex-direction: column; gap: 8px; }
-.module-head-compact { margin-bottom: 2px; }
-.module-head-compact .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.module-head-compact h1 { font-size: 19px; line-height: 1.2; }
-.module-head-compact .notice { margin-top: 3px; font-size: 12px; line-height: 1.35; }
-
-.stage-grid {
+/* ---------- 3D weapon drill (js/drill.js) ---------- */
+.drill-on .workspace { max-width: none; padding: 0; }
+.drill {
+  --ink: #f3ecd8; --soft: #bdb799; --line: #45483a; --on: #d9cf9f; --onink: #23251a; --hot: #ff8a70;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 10px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  height: calc(100dvh - var(--topbar-h, 56px));
+  min-height: 560px;
+  background: #23251a;
+  color: var(--ink);
+  font: 16px/1.5 "Public Sans", system-ui, sans-serif;
 }
-.stage {
-  position: relative;
-  width: 100%;
-  height: clamp(280px, 50vh, 460px);
-  background: radial-gradient(circle at 50% 40%, #1b2420, #0b0e0c 78%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  touch-action: none;
-}
-.stage canvas { display: block; width: 100%; height: 100%; }
-
-/* Virtual right-hand parts tray (replaces bulky 3D table) */
-.parts-dock {
-  display: flex;
-  flex-direction: column;
-  height: clamp(280px, 50vh, 460px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 10px;
-  overflow: hidden;
-}
-.dock-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--gold);
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 7px;
-  flex: none;
-}
-.dock-count { color: var(--muted); }
-.dock-empty {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 10px;
-}
-.dock-list {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-.dock-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  text-align: left;
-  font: inherit;
-  font-size: 12px;
-  line-height: 1.25;
-  color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 5px 8px 5px 5px;
+.drill [hidden] { display: none !important; }
+.drill button {
+  font: 600 15px/1.2 "Public Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
   cursor: pointer;
-  transition: border-color .15s, background .15s;
 }
-.dock-item:hover { border-color: var(--accent); }
-.dock-item.is-next { border-color: var(--orange); background: rgba(255, 138, 61, .16); }
-.dock-item.is-sel { border-color: var(--orange); background: rgba(255, 138, 61, .12); }
-.dock-item.is-wrong { border-color: var(--danger); background: rgba(229, 72, 77, .2); }
-.dock-thumb-wrap {
-  position: relative;
-  width: 72px;
-  height: 42px;
-  flex: none;
-  border-radius: 5px;
-  overflow: hidden;
-  background: #131a16;
-  border: 1px solid var(--border);
+.drill button[aria-pressed="true"], .drill button.go { background: var(--on); color: var(--onink); border-color: var(--on); }
+.drill button:focus-visible, .drill canvas:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.drill button:disabled { opacity: .4; cursor: default; }
+.drill-stage { position: relative; background: #8d8363; overflow: hidden; min-width: 0; }
+.drill-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; position: absolute; inset: 0; }
+.drill-msg { position: absolute; inset: 0; display: grid; place-items: center; color: #22241a; font-weight: 600; padding: 20px; text-align: center; pointer-events: none; }
+.drill-label {
+  position: absolute; left: 0; top: 0;
+  background: #a51f0c; color: #fff;
+  font: 700 16px/1.1 "Saira Semi Condensed", "Arial Narrow", sans-serif;
+  padding: 5px 9px; border-radius: 5px;
+  pointer-events: none; white-space: nowrap;
 }
-.dock-thumb {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.dock-idx {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1;
-  color: var(--gold);
-  background: rgba(11, 15, 13, .85);
-  border: 1px solid rgba(196, 164, 74, .35);
-  padding: 2px 4px;
-  border-radius: 3px;
-}
-.dock-name { flex: 1; min-width: 0; }
+.drill-hud { position: absolute; left: 14px; top: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.drill-hud span { background: #fff8e6; color: #22241a; border-radius: 5px; padding: 4px 9px; font-size: 14px; font-weight: 600; }
+.drill-view { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.drill-view button { pointer-events: auto; background: #fff8e6; color: #22241a; border-color: #fff8e6; }
+.drill-view button[aria-pressed="true"] { background: #3c4423; color: #fff; border-color: #3c4423; }
+.drill-side { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; overflow-y: auto; min-width: 0; }
+.drill-side h1, .drill-side h2 { font-family: "Saira Semi Condensed", "Arial Narrow", sans-serif; line-height: 1.05; }
+.drill-side h1 { font-size: 24px; }
+.drill-side h2 { font-size: 32px; margin: 2px 0 4px; }
+.drill-phases { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.drill-phases button { font-family: "Saira Semi Condensed", "Arial Narrow", sans-serif; }
+.drill-bar { flex: none; display: flex; gap: 3px; height: 6px; }
+.drill-bar i { flex: 1; background: var(--line); border-radius: 3px; }
+.drill-bar i.on { background: var(--on); }
+.drill-text { display: grid; gap: 10px; }
+.drill-count { color: var(--soft); font-weight: 600; }
+.drill-tip { color: var(--hot); font-weight: 600; }
+.drill-src, .drill-note { font-size: 13.5px; color: var(--soft); }
+.drill-note + .drill-note { margin-top: 10px; }
+.drill-note a { color: inherit; }
+.drill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.drill-row > button { flex: 1; }
+.drill-timer { display: flex; align-items: center; gap: 8px; border-top: 1.5px solid var(--line); padding-top: 14px; }
+.drill-timer span { flex: 1; font: 700 30px/1 "Saira Semi Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.drill-timer .late { color: var(--hot); }
 
 @media (max-width: 760px) {
-  .stage-grid { grid-template-columns: 1fr; }
-  .stage { height: clamp(240px, 42vh, 360px); }
-  .parts-dock { height: auto; max-height: 180px; }
-}
-.labels-layer { position: absolute; inset: 0; pointer-events: none; }
-.part-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--text);
-  background: rgba(13,15,14,.82);
-  border: 1px solid var(--accent);
-  padding: 2px 7px;
-  border-radius: 5px;
-  white-space: nowrap;
-  pointer-events: none;
-  /* position/anchor is set by CSS2DRenderer (it owns `transform`) */
-}
-/* Prompt and timer live above the 3D area so they never cover the model. */
-.phase-rail { display: flex; flex-wrap: wrap; gap: 6px; }
-.phase-pill {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .5px;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-.phase-pill.active { color: var(--text); border-color: var(--orange); background: rgba(255, 138, 61, .12); }
-.phase-pill.done { color: var(--accent-2); border-color: rgba(92, 154, 56, .45); background: rgba(92, 154, 56, .1); }
-
-.stage-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.hud-prompt {
-  flex: 1 1 360px;
-  pointer-events: none;
-  background: var(--panel, #141816);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--orange);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.hud-prompt.is-safety { border-left-color: var(--gold); }
-.hud-prompt .step-n { font-family: var(--mono); color: var(--gold); font-size: 10.5px; display: block; margin-bottom: 1px; }
-.hud-prompt .step-detail { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--muted, #9aa59a); line-height: 1.32; }
-.hud-prompt .step-check {
-  display: block;
-  margin-top: 4px;
-  padding: 4px 7px;
-  border-radius: 5px;
-  background: rgba(92, 154, 56, .1);
-  border: 1px solid rgba(92, 154, 56, .28);
-  color: #cfe6c3;
-  font-size: 11.5px;
-}
-.hud-stats { font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: var(--panel, #141816); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; white-space: nowrap; }
-.hud-stats b { color: var(--text); }
-.debug-badge { position: absolute; bottom: 8px; right: 10px; font-family: var(--mono); font-size: 11px; color: var(--accent-2); background: rgba(13,15,14,.7); padding: 3px 7px; border-radius: 5px; pointer-events: none; }
-
-.stage-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.stage-controls .spacer { flex: 1; }
-.mode-pills { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.mode-pills button { border: none; border-radius: 0; background: transparent; }
-.mode-pills button.active { background: var(--accent); color: #0b140a; font-weight: 600; }
-
-.part-panel {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 9px 12px; min-height: 42px;
-}
-.part-panel h4 { color: var(--gold); font-size: 14px; }
-.part-panel p { color: var(--muted); font-size: 12.5px; margin-top: 2px; line-height: 1.35; }
-.part-panel .muted { color: var(--muted); font-style: italic; }
-
-.panel-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-.checklist-box { border-left: 1px solid var(--border); padding-left: 14px; }
-.checklist-title { font-family: var(--mono); font-size: 11px; color: var(--accent-2); letter-spacing: 1px; margin-bottom: 6px; }
-.step-checklist { list-style: none; display: grid; gap: 5px; font-size: 12.5px; color: var(--muted); }
-.step-checklist li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
-.step-checklist .chk-mark { font-family: var(--mono); width: 16px; flex: none; text-align: center; color: var(--muted); }
-.step-checklist li.done { color: var(--accent-2); opacity: .82; }
-.step-checklist li.done .chk-mark { color: var(--accent-2); }
-.step-checklist li.now { color: var(--text); font-weight: 600; }
-.step-checklist li.now .chk-mark { color: var(--orange); }
-
-@media (max-width: 680px) {
-  .panel-split { grid-template-columns: 1fr; }
-  .checklist-box { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 10px; }
+  .drill { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .drill-stage { flex: none; height: 46svh; min-height: 290px; position: sticky; top: var(--topbar-h, 56px); z-index: 2; }
+  .drill-side { overflow: visible; padding: 14px 16px 28px; gap: 12px; }
+  .drill-side h1 { font-size: 20px; }
+  .drill-side h2 { font-size: 26px; }
+  .drill-phases { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .drill-phases button { font-size: 13.5px; padding: 4px 3px; line-height: 1.1; overflow-wrap: anywhere; }
+  .drill-hud { left: 8px; top: 8px; right: 8px; }
+  .drill-hud span { font-size: 13px; }
+  .drill-view { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
+  .drill-view button { padding: 8px 10px; font-size: 14px; }
 }
 
 .result-banner {

@@ -120,7 +120,7 @@
     },
     {
       "domain": "Final Event · M4",
-      "q": "Immediately after finishing the 12-mile foot march (3-hour max, 35 lb dry ruck), what is the Final Event?",
+      "q": "Under the 2022 standard (TRADOC Pam 672-9), what was the Final Event right after the 12-mile foot march?",
       "opts": [
         "CBRN mask drill in 9 seconds",
         "Clear, disassemble, assemble, and functions-check an M4/M16 (2:30 dis / 2:30 asm)",
@@ -128,7 +128,7 @@
         "Daytime resection on a topographic map"
       ],
       "ans": 1,
-      "exp": "Candidates immediately execute M4/M16 disassembly (2:30) and assembly + functions check (2:30) under fatigue right after the 12-mile march.",
+      "exp": "In the 2022 standard, candidates did M4/M16 disassembly (2:30) and assembly + functions check (2:30) right after the march. Since 1 OCT 2026 the 12-mile march itself is the final event (USAARMS Pam 672-9, per esbguide.com).",
       "source": "TRADOC Pam 672-9 (Final Event)"
     }
   ]
