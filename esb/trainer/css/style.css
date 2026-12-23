@@ -250,6 +250,7 @@ a.btn { display: inline-block; text-decoration: none; white-space: nowrap; }
   min-height: 44px;
   padding: 8px 12px;
   cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
 }
 .drill button[aria-pressed="true"], .drill button.go { background: var(--on); color: var(--onink); border-color: var(--on); }
 .drill button:focus-visible, .drill canvas:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
@@ -264,6 +265,8 @@ a.btn { display: inline-block; text-decoration: none; white-space: nowrap; }
   padding: 5px 9px; border-radius: 5px;
   pointer-events: none; white-space: nowrap;
 }
+.drill-label.in { animation: drill-in .35s ease-out; }
+@keyframes drill-in { from { opacity: 0; } }
 .drill-hud { position: absolute; left: 14px; top: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .drill-hud span { background: #fff8e6; color: #22241a; border-radius: 5px; padding: 4px 9px; font-size: 14px; font-weight: 600; }
 .drill-view { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }

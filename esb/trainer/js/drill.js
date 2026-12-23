@@ -24,8 +24,49 @@ const WEAPONS = {
   m17: () => import("../models/m17.js"),
 };
 
-const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+/** Minimum-jerk curve: starts and stops softly, the way a hand moves a part. */
+const ease = (t) => t * t * t * (t * (6 * t - 15) + 10);
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const mix = (a, b, t) => (Array.isArray(a) ? a.map((v, k) => v + (b[k] - v) * t) : a + (b - a) * t);
+const same = (a, b) => (Array.isArray(a) ? a.every((v, k) => v === b[k]) : a === b);
+
+const TEMPO = 1.3; // stretches every hand movement; snaps (hammer, bolt release) keep their speed
+const CORNER = 0.32; // how much two consecutive moves of the same part blend into each other
+const SLOW = 0.3;
+
+/**
+ * Turn a step's keyframes into a timeline that can be sampled at any time, so it can be played,
+ * slowed down, finished early or rewound without jumps. When a part keeps moving through a
+ * waypoint, the next move starts before the previous one ends and the corner is rounded off.
+ */
+function timeline(from, frames) {
+  const segs = [];
+  let st = { ...from }, t = 0, prev = new Set(), prevD = 0;
+  for (const [d0, to] of frames) {
+    const d = d0 >= 0.25 ? d0 * TEMPO : d0;
+    const moved = Object.keys(to).filter((p) => !same(st[p], to[p]));
+    const paths = new Set(moved.filter((p) => Array.isArray(to[p])));
+    const lead = [...paths].some((p) => prev.has(p)) ? CORNER * Math.min(d, prevD) : 0;
+    if (moved.length)
+      segs.push({ a: t - lead, d: d + lead, by: moved.map((p) => [p, Array.isArray(to[p]) ? to[p].map((v, k) => v - st[p][k]) : to[p] - st[p]]) });
+    st = { ...st, ...to };
+    t += d;
+    prev = paths;
+    prevD = d;
+  }
+  return { from, end: st, segs, dur: t };
+}
+function sample(tl, t) {
+  if (t >= tl.dur) return tl.end;
+  const s = { ...tl.from };
+  if (t <= 0) return s;
+  for (const { a, d, by } of tl.segs) {
+    if (t <= a) continue;
+    const e = ease(Math.min((t - a) / d, 1));
+    for (const [p, v] of by) s[p] = Array.isArray(v) ? s[p].map((x, k) => x + v[k] * e) : s[p] + v * e;
+  }
+  return s;
+}
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 const TEMPLATE = `
@@ -84,7 +125,6 @@ export async function mount(root, { module, progress, esc }) {
   const E = (n) => $(`[data-e="${n}"]`);
   const A = (n) => $(`[data-a="${n}"]`);
   const stage = $(".drill-stage"), canvas = $("canvas"), label = $(".drill-label"), hudBox = $(".drill-hud");
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const topbar = document.querySelector(".topbar");
   const setTop = () => document.documentElement.style.setProperty("--topbar-h", `${topbar?.offsetHeight ?? 0}px`);
   setTop();
@@ -111,6 +151,8 @@ export async function mount(root, { module, progress, esc }) {
   rim.position.set(30, 20, -50);
   S.add(key, rim);
   const C = new T.PerspectiveCamera(28, 1, 1, 1400), O = new OrbitControls(C, canvas);
+  O.enableDamping = true;
+  O.dampingFactor = 0.09;
   O.minDistance = 12;
   O.maxDistance = 700;
 
@@ -134,7 +176,6 @@ export async function mount(root, { module, progress, esc }) {
       const k = `${chain[0]}:${o.material.uuid}`;
       if (!cache.has(k)) {
         const m = o.material.clone();
-        m.userData.b = [m.color.getHex(), m.metalness, m.roughness];
         cache.set(k, m);
       }
       o.material = cache.get(k);
@@ -145,7 +186,7 @@ export async function mount(root, { module, progress, esc }) {
 
   /* ---------- state ---------- */
   const KEY = `esb-trainer:drill:${module.id}`;
-  let V = W.variants?.[0][0] ?? "", steps = [], ends = [], starts = [], phaseNames = [];
+  let V = W.variants?.[0][0] ?? "", steps = [], lines = [], starts = [], phaseNames = [];
   let i = 0, cur = { ...W.BASE }, run = null, play = false, recall = false, hid = false, xr = false, slow = false;
   try {
     const sv = JSON.parse(localStorage.getItem(KEY) ?? "{}");
@@ -163,13 +204,13 @@ export async function mount(root, { module, progress, esc }) {
       list.forEach((s, k) => steps.push({ ...s, p, k, n: list.length }));
     });
     let s = { ...W.BASE };
-    ends = steps.map((x) => {
-      x.fr.forEach((f) => (s = { ...s, ...f[1] }));
-      return s;
+    lines = steps.map((x) => {
+      const tl = timeline(s, x.fr);
+      s = tl.end;
+      return tl;
     });
     i = Math.min(Math.max(i, 0), steps.length - 1);
   }
-  const startOf = (k) => (k ? ends[k - 1] : W.BASE);
   function apply(s) {
     W.apply(s, V);
     const h = W.hud(s, V);
@@ -177,83 +218,178 @@ export async function mount(root, { module, progress, esc }) {
     h.forEach((t, k) => { if (hudBox.children[k].textContent !== t) hudBox.children[k].textContent = t; });
   }
 
-  /* ---------- camera, highlight, animation ---------- */
-  const ct = new T.Vector3(), cp = new T.Vector3(), v0 = new T.Vector3(), bb = new T.Box3();
+  /* ---------- camera ---------- */
+  const v0 = new T.Vector3(), bb = new T.Box3(), sph = new T.Spherical();
   let cm = null, hold = 0, raf = 0, last = 0, dead = false;
-  function shot([x, y, w, h, a, e], now) {
-    const t = Math.tan((C.fov * Math.PI) / 360), d = Math.max(h / 2 / t, w / 2 / (t * C.aspect)) * 1.06 + 3;
-    ct.set(x, y, 0);
-    cp.set(x + d * Math.sin(a) * Math.cos(e), y + d * Math.sin(e), d * Math.cos(a) * Math.cos(e));
-    if (now || still) {
-      O.target.copy(ct);
-      C.position.copy(cp);
-      O.update();
-      cm = null;
-    } else cm = { t: 0, a: O.target.clone(), b: C.position.clone(), c: ct.clone(), d: cp.clone() };
+  const setCam = (c) => {
+    O.target.copy(c.t);
+    C.position.setFromSpherical(sph.set(c.r, c.phi, c.th)).add(c.t);
+    C.lookAt(c.t);
+  };
+  const getCam = () => {
+    sph.setFromVector3(v0.copy(C.position).sub(O.target));
+    return { t: O.target.clone(), r: sph.radius, phi: sph.phi, th: sph.theta };
+  };
+  /** Travel around the weapon instead of cutting through it. Returns how long the move takes. */
+  function camTo(b) {
+    const a = getCam();
+    let turn = (b.th - a.th) % (2 * Math.PI);
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    if (turn < -Math.PI) turn += 2 * Math.PI;
+    const travel = a.t.distanceTo(b.t) / b.r + Math.abs(Math.log(b.r / a.r)) + Math.abs(turn) + Math.abs(b.phi - a.phi);
+    if (travel < 0.02) return 0;
+    cm = { u: 0, d: clamp(0.9 + travel * 0.4, 1, 2.1), a, b, turn };
+    return cm.d;
   }
-  function tint() {
+  function shot([x, y, w, h, az, el], now) {
+    const t = Math.tan((C.fov * Math.PI) / 360), r = Math.max(h / 2 / t, w / 2 / (t * C.aspect)) * 1.06 + 3;
+    const b = { t: new T.Vector3(x, y, 0), r, phi: Math.PI / 2 - el, th: az };
+    if (!now) return camTo(b);
+    setCam(b);
+    O.update();
+    cm = null;
+    return 0;
+  }
+  function moveCam(dt) {
+    cm.u = Math.min(cm.u + dt / cm.d, 1);
+    const e = ease(cm.u), { a, b, turn } = cm;
+    // step back a little while circling, so a close-up does not brush past the stock or muzzle
+    const back = 1 + 0.35 * Math.sin(Math.PI * e) * (Math.abs(turn) / Math.PI);
+    setCam({ t: v0.lerpVectors(a.t, b.t, e).clone(), r: Math.exp(Math.log(a.r) + Math.log(b.r / a.r) * e) * back, phi: a.phi + (b.phi - a.phi) * e, th: a.th + turn * e });
+    if (cm.u >= 1) {
+      cm = null;
+      O.update();
+    }
+  }
+
+  /* ---------- highlight and x-ray, faded in and out ---------- */
+  const looks = new Map(); // material → { target, now } of [r, g, b, metal, rough, er, eg, eb, opacity]
+  const HOT = new T.Color(0xd8290e), GLOW = new T.Color(0x7a1206);
+  let fading = false;
+  for (const o of meshes) {
+    const m = o.material;
+    if (!looks.has(m)) looks.set(m, { base: [m.color.r, m.color.g, m.color.b, m.metalness, m.roughness, 0, 0, 0, 1] });
+  }
+  function paint(m, v) {
+    m.color.setRGB(v[0], v[1], v[2]);
+    m.metalness = v[3];
+    m.roughness = v[4];
+    m.emissive.setRGB(v[5], v[6], v[7]);
+    const glass = v[8] < 0.995;
+    if (m.transparent !== glass) {
+      m.transparent = glass;
+      m.needsUpdate = true;
+    }
+    m.opacity = glass ? v[8] : 1;
+    m.depthWrite = !glass;
+  }
+  function tint(now) {
     const x = steps[i].x, see = xr || x === true ? shell : new Set(x || []);
     for (const o of meshes) {
-      const m = o.material, b = m.userData.b, sh = see.has(o.userData.own);
-      m.color.setHex(b[0]);
-      m.metalness = b[1];
-      m.roughness = b[2];
-      m.emissive.setHex(0);
-      if (m.transparent !== sh) m.needsUpdate = true;
-      m.transparent = sh;
-      m.opacity = sh ? 0.22 : 1;
-      m.depthWrite = !sh;
+      const l = looks.get(o.material);
+      l.to = [...l.base];
+      if (see.has(o.userData.own)) l.to[8] = 0.22;
     }
-    if (hid) return;
-    for (const n of steps[i].hl)
-      if (!noTint.has(n))
-        for (const { material: m } of own(n)) {
-          m.color.setHex(0xd8290e);
-          m.metalness = 0.1;
-          m.roughness = 0.55;
-          m.emissive.setHex(0x7a1206);
-          m.emissiveIntensity = 0.5;
-        }
+    if (!hid)
+      for (const n of steps[i].hl)
+        if (!noTint.has(n))
+          for (const { material: m } of own(n)) {
+            const l = looks.get(m);
+            l.to = [HOT.r, HOT.g, HOT.b, 0.1, 0.55, GLOW.r / 2, GLOW.g / 2, GLOW.b / 2, l.to[8]];
+          }
+    for (const [m, l] of looks)
+      if (now || !l.at) paint(m, (l.at = [...l.to]));
+    fading = true;
   }
-  function begin(k) {
-    run = { k, f: 0, t: 0, from: startOf(k) };
-    cur = run.from;
-    if (still) {
-      cur = ends[k];
-      run = null;
-      hold = 2.5;
+  function fade(dt) {
+    const q = 1 - Math.exp(-dt * 9);
+    fading = false;
+    for (const [m, l] of looks) {
+      let far = 0;
+      l.at.forEach((v, k) => (far = Math.max(far, Math.abs(l.to[k] - v))));
+      if (!far) continue;
+      if (far < 0.004) l.at = [...l.to];
+      else {
+        l.at = l.at.map((v, k) => v + (l.to[k] - v) * q);
+        fading = true;
+      }
+      paint(m, l.at);
     }
-    apply(cur);
+  }
+
+  /* ---------- motion: a queue of moves, each one continuing from the pose on screen ---------- */
+  let pos = null; // { k, t }: where the pose sits on the step timelines, or null during a free blend
+  const at = (k, t) => {
+    pos = { k, t };
+    cur = sample(lines[k], t);
+  };
+  const settled = (s) => Object.keys(s).every((p) => same(s[p], cur[p]));
+  /** Moves that bring the pose on screen to the start of step k. */
+  function leadIn(k) {
+    const q = [], start = lines[k].from;
+    if (settled(start)) return q;
+    const c = pos;
+    const rewind = (j, t) => q.push({ d: clamp(t * 0.4, 0.35, 1.5), f: (u) => at(j, t * (1 - ease(u))) });
+    const forward = (j, t) => {
+      const left = lines[j].dur - t;
+      if (left > 0) q.push({ d: Math.min(left, 0.3 + left * 0.2), f: (u) => at(j, t + left * u) });
+    };
+    if (c && c.k < k && k - c.k <= 3) {
+      // Next pressed mid-move: finish it quickly, along the same path
+      forward(c.k, c.t);
+      for (let j = c.k + 1; j < k; j++) forward(j, 0);
+    } else if (c && c.k >= k && c.k - k <= 2) {
+      // Replay and Back: run the same path backwards
+      rewind(c.k, c.t);
+      for (let j = c.k - 1; j >= k; j--) rewind(j, lines[j].dur);
+    } else {
+      const from = cur;
+      q.push({
+        d: 1.3,
+        f: (u) => {
+          const e = ease(u), n = {};
+          for (const p in from) n[p] = mix(from[p], start[p], e);
+          cur = n;
+          pos = null;
+        },
+      });
+    }
+    return q;
+  }
+  /** Bring the pose to step k and, unless it is hidden by the memory test, play it. */
+  function begin(k, camTime, still) {
+    const q = leadIn(k);
+    if (!still) {
+      // let the camera get most of the way there first, so the move is not missed
+      const wait = camTime * 0.55 - q.reduce((s, x) => s + x.d, 0);
+      if (wait > 0) q.push({ d: wait, f: () => {} });
+      const tl = lines[k];
+      q.push({ d: tl.dur, f: (u) => at(k, u * tl.dur) });
+    }
+    run = q.length ? { q, u: 0 } : null;
     wake();
   }
   function advance(dt) {
+    if (fading) fade(dt);
+    if (slow) dt *= SLOW;
+    if (cm) moveCam(dt);
+    else O.update();
     if (run) {
-      const s = steps[run.k], [d, to] = s.fr[run.f];
-      run.t += slow ? dt * 0.4 : dt;
-      const q = Math.min(run.t / d, 1), e = ease(q), n = { ...run.from };
-      for (const p in to) n[p] = mix(run.from[p], to[p], e);
-      cur = n;
-      if (q >= 1) {
-        run.from = { ...run.from, ...to };
-        run.f++;
-        run.t = 0;
-        if (run.f >= s.fr.length) {
+      const m = run.q[0];
+      run.u = Math.min(run.u + dt / m.d, 1);
+      m.f(run.u);
+      apply(cur);
+      if (run.u >= 1) {
+        run.q.shift();
+        run.u = 0;
+        if (!run.q.length) {
           run = null;
-          hold = 1.6;
+          hold = 1.3;
         }
       }
-      apply(cur);
-    } else if (play && !hid) {
+    } else if (play && !hid && !cm) {
       hold -= dt;
       if (hold <= 0) i < steps.length - 1 ? go(i + 1) : setPlay(false);
-    }
-    if (cm) {
-      cm.t += dt / 0.9;
-      const e = ease(Math.min(cm.t, 1));
-      O.target.lerpVectors(cm.a, cm.c, e);
-      C.position.lerpVectors(cm.b, cm.d, e);
-      O.update();
-      if (cm.t >= 1) cm = null;
     }
   }
   function draw() {
@@ -277,16 +413,18 @@ export async function mount(root, { module, progress, esc }) {
   function loop(t) {
     raf = 0;
     if (dead) return;
-    const dt = Math.min((t - last) / 1000 || 0, 0.05);
-    last = t;
+    const dt = clamp((t - last) / 1000 || 0, 0, 0.05);
     advance(dt);
     draw();
-    if (run || cm || play) wake();
+    if ((run || cm || play || fading) && !raf) raf = requestAnimationFrame(loop);
+    last = t;
   }
   function wake() {
-    if (!raf && !dead) raf = requestAnimationFrame(loop);
+    if (raf || dead) return;
+    last = performance.now();
+    raf = requestAnimationFrame(loop);
   }
-  O.addEventListener("change", () => { if (!cm) wake(); });
+  O.addEventListener("change", () => { if (!cm) wake(); }); // also keeps the loop alive while damping
   O.addEventListener("start", () => { cm = null; });
 
   /* ---------- interface ---------- */
@@ -298,17 +436,15 @@ export async function mount(root, { module, progress, esc }) {
     i = Math.min(Math.max(k, 0), steps.length - 1);
     hid = recall;
     save();
-    if (hid) {
+    ui();
+    tint(now);
+    if (now) {
       run = null;
-      cur = startOf(i);
+      at(i, 0);
       apply(cur);
     }
-    ui();
-    tint();
-    shot(hid ? (W.spread(cur) ? W.lay : W.full) : steps[i].cam, now);
-    if (!hid) begin(i);
+    begin(i, shot(hid ? (W.spread(lines[i].from) ? W.lay : W.full) : steps[i].cam, now), hid);
     if (i === steps.length - 1) progress.updateModule(module.id, { best: "Drill completed" }).catch(() => {});
-    last = performance.now();
     wake();
   }
   function ui() {
@@ -321,6 +457,9 @@ export async function mount(root, { module, progress, esc }) {
     E("src").textContent = s.src ? `Source: ${s.src}` : "";
     E("src").hidden = hid || !s.src;
     label.textContent = s.lb ?? "";
+    label.classList.remove("in");
+    void label.offsetWidth;
+    label.classList.add("in");
     A("reveal").hidden = !hid;
     A("prev").disabled = i === 0;
     A("next").disabled = i === steps.length - 1;
@@ -336,7 +475,6 @@ export async function mount(root, { module, progress, esc }) {
     A("play").setAttribute("aria-pressed", v);
     A("play").textContent = v ? "Pause" : "Play all";
     if (v) {
-      last = performance.now();
       hold = 0.2;
       wake();
     }
@@ -362,21 +500,22 @@ export async function mount(root, { module, progress, esc }) {
     next: () => go(i + 1),
     prev: () => go(i - 1),
     replay: () => go(i),
-    reveal: () => { hid = false; ui(); tint(); shot(steps[i].cam); begin(i); },
+    reveal: () => { hid = false; ui(); tint(); begin(i, shot(steps[i].cam)); },
     play: () => { if (!play && recall) setRecall(false); setPlay(!play); },
     recall: () => setRecall(!recall),
     xray: () => { xr = !xr; A("xray").setAttribute("aria-pressed", xr); tint(); wake(); },
-    slow: () => { slow = !slow; A("slow").setAttribute("aria-pressed", slow); },
+    slow: () => {
+      slow = !slow;
+      A("slow").setAttribute("aria-pressed", slow);
+      // nothing moving: play the step again so the change shows right away
+      if (slow && !run && !hid) go(i);
+    },
     flip: () => {
-      const d = C.position.clone().sub(O.target);
-      d.z *= -1;
-      const to = O.target.clone().add(d);
-      if (still) { C.position.copy(to); O.update(); cm = null; }
-      else cm = { t: 0, a: O.target.clone(), b: C.position.clone(), c: O.target.clone(), d: to };
-      last = performance.now();
+      const c = getCam();
+      camTo({ ...c, th: Math.PI - c.th });
       wake();
     },
-    all: () => { shot(W.spread(cur) ? W.lay : W.full); last = performance.now(); wake(); },
+    all: () => { shot(W.spread(cur) ? W.lay : W.full); wake(); },
     tstart: () => {
       if (t0) {
         acc += (Date.now() - t0) / 1000;
@@ -418,7 +557,7 @@ export async function mount(root, { module, progress, esc }) {
     R.setSize(w, h, false);
     C.aspect = w / h;
     C.updateProjectionMatrix();
-    shot(hid ? (W.spread(cur) ? W.lay : W.full) : steps[i].cam, true);
+    shot(hid ? (W.spread(lines[i].from) ? W.lay : W.full) : steps[i].cam, true);
     draw();
   };
 
@@ -436,11 +575,14 @@ export async function mount(root, { module, progress, esc }) {
     window.__drill = {
       W, P, S, C, R, own,
       steps: () => steps,
-      ends: () => ends,
+      ends: () => lines.map((l) => l.end),
+      lines: () => lines,
+      pose: () => ({ cur, run: !!run, cam: C.position.toArray(), i }),
+      tick(dt) { advance(dt); draw(); },
       jump(k, t = 1) {
         go(k, true);
         run = null;
-        cur = t >= 1 ? ends[k] : startOf(k);
+        at(k, t * lines[k].dur);
         apply(cur);
         draw();
       },
