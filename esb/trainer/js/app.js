@@ -19,10 +19,11 @@ const controllers = {
   quiz: () => import("./quiz.js"),
   sequence: () => import("./sequence.js"),
   viewer3d: () => import("./drill.js"),
+  landnav: () => import("./landnav.js"),
   reference: () => import("./reference.js"),
 };
 
-const TYPE_LABEL = { quiz: "Quiz", sequence: "Sequence", viewer3d: "3D", reference: "Reference" };
+const TYPE_LABEL = { quiz: "Quiz", sequence: "Sequence", viewer3d: "3D", landnav: "3D", reference: "Reference" };
 const CATEGORY_ORDER = ["weapons", "medical", "patrol", "landnav", "comms", "other"];
 const CATEGORY_LABEL = {
   weapons: "Weapons Lane",
@@ -67,7 +68,8 @@ function validateCatalog(c) {
     else seen.add(m.id);
     if (!m.title) problems.push(`${where}: missing "title".`);
     if (!controllers[m.type]) problems.push(`${where}: unknown type "${m.type}" (use ${Object.keys(controllers).join(", ")}).`);
-    if (m.type === "viewer3d" ? !m.asset : m.type !== "reference" && !m.dataFile) problems.push(`${where}: missing "${m.type === "viewer3d" ? "asset" : "dataFile"}".`);
+    const need = m.type === "viewer3d" || m.type === "landnav" ? "asset" : m.type === "reference" ? null : "dataFile";
+    if (need && !m[need]) problems.push(`${where}: missing "${need}".`);
   });
   return problems;
 }

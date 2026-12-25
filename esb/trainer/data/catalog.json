@@ -152,6 +152,44 @@
       ]
     },
     {
+      "id": "landnav-terrain",
+      "category": "landnav",
+      "title": "Terrain Features — 3D",
+      "summary": "A map that rises into real ground: the 10 terrain features, what they look like on both, and a tap-the-map test.",
+      "type": "landnav",
+      "asset": "terrain",
+      "source": "STP 21-1-SMCT (28 Sept 2017), task 071-COM-1001",
+      "references": [
+        "STP 21-1-SMCT (28 Sept 2017), task 071-COM-1001"
+      ]
+    },
+    {
+      "id": "landnav-contours",
+      "category": "landnav",
+      "title": "Contour Lines — 3D",
+      "summary": "Flood the terrain, slice the hills open, and learn to read elevation and slope from the lines.",
+      "type": "landnav",
+      "asset": "contours",
+      "source": "USGS US Topo specifications; FM 3-25.26 (July 2001), para 10-3",
+      "references": [
+        "USGS, US Topo cartographic specifications",
+        "FM 3-25.26 (July 2001), para 10-3"
+      ]
+    },
+    {
+      "id": "landnav-compass",
+      "category": "landnav",
+      "title": "Lensatic Compass — 3D",
+      "summary": "Parts, center-hold, compass-to-cheek and night clicks. Then turn, aim and read azimuths yourself.",
+      "type": "landnav",
+      "asset": "compass",
+      "source": "STP 21-1-SMCT (28 Sept 2017), task 071-COM-1003",
+      "references": [
+        "STP 21-1-SMCT (28 Sept 2017), task 071-COM-1003",
+        "FM 3-25.26 (July 2001), paras 9-2 and 9-4"
+      ]
+    },
+    {
       "id": "esb-tasks-ref",
       "category": "other",
       "title": "ESB Master Reference — All 31 Tasks & Times",

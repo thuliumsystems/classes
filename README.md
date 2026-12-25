@@ -14,7 +14,7 @@ Estudo do NCO Creed, questões de MOI para Promotional Board e acesso ao materia
 
 ## [ESB Trainer — Expert Soldier Badge](esb/trainer/index.html)
 
-Plataforma interativa de estudo para o ESB baseada no padrão de 2022 (TRADOC Pamphlet 672-9): drills 3D passo a passo com Clear, Disassemble, Assemble e Functions Check (M4, M249, M240B e M17), X-ray, câmera lenta, teste de memória e cronômetro, sequências 2D, quizzes das 3 lanes (Weapons, Medical e Patrol) e tabela mestre das 31 tarefas.
+Plataforma interativa de estudo para o ESB baseada no padrão de 2022 (TRADOC Pamphlet 672-9): drills 3D passo a passo com Clear, Disassemble, Assemble e Functions Check (M4, M249, M240B e M17), X-ray, câmera lenta, teste de memória e cronômetro, Land Navigation em 3D (terrain features, curvas de nível e bússola lensática, com treino), sequências 2D, quizzes das 3 lanes (Weapons, Medical e Patrol) e tabela mestre das 31 tarefas.
 
 ## [ESB US Army 2026 — Slideshow](esb/index.html)
 

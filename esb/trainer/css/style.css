@@ -349,3 +349,37 @@ a.btn { display: inline-block; text-decoration: none; white-space: nowrap; }
 @media (max-width: 560px) {
   .cards { grid-template-columns: 1fr; }
 }
+
+/* ---------- Land Navigation lessons (js/landnav.js) ---------- */
+.nav .drill-stage { background: linear-gradient(#a9c3d6, #dfe5df 58%, #cfc8ae); }
+.nav .nav-phases { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+.nav-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.nav-label {
+  position: absolute; left: 0; top: 0; background: #fff8e6; color: #22241a; border-radius: 5px; padding: 3px 8px;
+  font: 700 15px/1.25 "Saira Semi Condensed", "Arial Narrow", sans-serif; white-space: nowrap;
+}
+.nav-label.hot { background: #b3200b; color: #fff; }
+.nav-label.high { background: #a84a05; color: #fff; }
+.nav-label.low { background: #0f5db3; color: #fff; }
+.nav-body { display: grid; gap: 8px; }
+.nav-mark { border-left: 4px solid; padding: 8px 12px; background: rgba(255, 255, 255, .06); border-radius: 0 6px 6px 0; }
+.nav-mark.ok { border-color: #7ec850; }
+.nav-mark.no { border-color: var(--hot); }
+.nav-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nav-opts.dial { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.nav-opts.dial .go { grid-column: 1 / -1; }
+.drill .nav-opts button:disabled { opacity: .55; }
+.drill .nav-opts button.right { background: #2f6b1f; border-color: #7ec850; color: #fff; opacity: 1; }
+.drill .nav-opts button.wrong { background: #7d1c0c; border-color: var(--hot); color: #fff; opacity: 1; }
+.nav-north { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff8e6; pointer-events: none; transform: rotate(var(--turn, 0deg)); }
+.nav-north i { position: absolute; left: 50%; top: 4px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom: 13px solid #b3200b; }
+.nav-north b { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 700 14px/1 "Saira Semi Condensed", sans-serif; color: #22241a; }
+@media (max-width: 760px) {
+  .nav .nav-phases { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 5px; }
+  .nav .nav-phases button { font-size: 13px; padding: 4px 2px; }
+  .nav-label { font-size: 14px; padding: 2px 7px; }
+  .nav-north { right: 8px; top: 8px; }
+  .nav .drill-hud { right: 56px; }
+}
+.nav-inset { position: absolute; right: 14px; bottom: 74px; width: min(38%, 220px); aspect-ratio: 1; border: 3px solid #fff8e6; border-radius: 4px; pointer-events: none; }
+@media (max-width: 760px) { .nav-inset { right: 8px; bottom: 60px; } }
